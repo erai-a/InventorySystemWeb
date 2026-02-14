@@ -1,0 +1,67 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.OleDb;
+using InventorySystemWeb.Models;
+
+namespace InventorySystemWeb.Data
+{
+    public static class AuditService
+    {
+        // Change this to the actual audit table name if it's different in your DB
+        private const string TableName = "AuditLogs";
+
+        public static void Log(string username, string action, string entity, int? entityId, string details)
+        {
+            try
+            {
+                using var con = DbHelper.GetConnection();
+                con.Open();
+                string sql = $"INSERT INTO {TableName} (username, action, entity, entity_id, details, created_at) VALUES (?,?,?,?,?,?)";
+                using var cmd = new OleDbCommand(sql, con);
+                cmd.Parameters.Add(new OleDbParameter("username", OleDbType.VarChar, 100) { Value = (object)(username ?? string.Empty) });
+                cmd.Parameters.Add(new OleDbParameter("action", OleDbType.VarChar, 100) { Value = (object)(action ?? string.Empty) });
+                cmd.Parameters.Add(new OleDbParameter("entity", OleDbType.VarChar, 100) { Value = (object)(entity ?? string.Empty) });
+                cmd.Parameters.Add(new OleDbParameter("entity_id", OleDbType.Integer) { Value = entityId.HasValue ? (object)entityId.Value : DBNull.Value });
+                cmd.Parameters.Add(new OleDbParameter("details", OleDbType.LongVarChar) { Value = (object)(details ?? string.Empty) });
+                cmd.Parameters.Add(new OleDbParameter("created_at", OleDbType.Date) { Value = DateTime.Now });
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+                // swallow - auditing should not block main flow; in production log to file
+            }
+        }
+
+        public static List<AuditLogViewModel> GetRecent(int limit = 5)
+        {
+            var list = new List<AuditLogViewModel>();
+            try
+            {
+                using var con = DbHelper.GetConnection();
+                con.Open();
+                // Access supports TOP n
+                string sql = $"SELECT TOP {limit} id, username, action, entity, entity_id, details, created_at FROM {TableName} ORDER BY created_at DESC";
+                using var cmd = new OleDbCommand(sql, con);
+                using var dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    list.Add(new AuditLogViewModel
+                    {
+                        Id = dr["id"] != DBNull.Value ? Convert.ToInt32(dr["id"]) : 0,
+                        Username = dr["username"]?.ToString(),
+                        Action = dr["action"]?.ToString(),
+                        Entity = dr["entity"]?.ToString(),
+                        EntityId = dr["entity_id"] != DBNull.Value ? Convert.ToInt32(dr["entity_id"]) : (int?)null,
+                        Details = dr["details"]?.ToString(),
+                        CreatedAt = dr["created_at"] != DBNull.Value ? Convert.ToDateTime(dr["created_at"]) : DateTime.MinValue
+                    });
+                }
+            }
+            catch (Exception)
+            {
+                // ignore
+            }
+            return list;
+        }
+    }
+}

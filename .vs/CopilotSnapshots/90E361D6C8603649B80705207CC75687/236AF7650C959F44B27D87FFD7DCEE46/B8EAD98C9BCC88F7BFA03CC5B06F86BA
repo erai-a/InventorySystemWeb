@@ -1,0 +1,14 @@
+﻿<h2>Add Category</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+<form method="post">
+    Name:<br />
+    <input name="name" required /><br />
+    Description:<br />
+    <input name="description" /><br /><br />
+    <button type="submit">Save</button>
+</form>

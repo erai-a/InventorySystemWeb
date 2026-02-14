@@ -1,0 +1,35 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+
+<h2>Suppliers</h2>
+<button class="btn btn-primary mb-2 open-global-modal" data-url="/Admin/AddSupplier">Add Supplier</button>
+
+<div class="table-responsive">
+    <div class="admin-card table-wrapper">
+        <table class="table table-striped table-bordered">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Contact</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Name</td>
+            <td>@s.Contact</td>
+            <td>@s.Phone</td>
+            <td>@s.Email</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-secondary open-global-modal" data-url="/Admin/EditSupplier/@s.Id" title="Edit">✏️</button>
+                    <a class="btn btn-sm btn-outline-danger" href="/Admin/DeleteSupplier/@s.Id" title="Delete" onclick="return confirm('Delete this supplier?')">🗑️</a>
+                </td>
+        </tr>
+    }
+    </tbody>
+            </table>
+        </div>
+    </div>

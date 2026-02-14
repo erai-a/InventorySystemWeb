@@ -1,0 +1,155 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@model IEnumerable<InventorySystemWeb.Models.AuditLogViewModel>
+
+@{
+    var role = Context?.Session?.GetString("role") ?? string.Empty;
+    bool isAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+    var username = Context?.Session?.GetString("username") ?? ViewBag.Username ?? "Staff";
+}
+
+@if (isAdmin)
+{
+    <h2>Admin Dashboard</h2>
+
+    <p>Welcome, <strong>@ViewBag.Username</strong></p>
+
+    <hr />
+
+    <!-- Summary metrics -->
+    <div style="display:flex; gap:15px; margin-bottom:20px;">
+        <div style="border:1px solid #ddd; padding:10px; border-radius:6px; width:180px; text-align:center;">
+            <div style="font-size:14px; color:#666;">Total Products</div>
+            <div style="font-size:20px; font-weight:bold;">@ViewBag.TotalProducts</div>
+        </div>
+        <div style="border:1px solid #ddd; padding:10px; border-radius:6px; width:180px; text-align:center;">
+            <div style="font-size:14px; color:#666;">Low Stock</div>
+            <div style="font-size:20px; font-weight:bold;"><a href="/Admin/LowStock">@ViewBag.LowStockCount</a></div>
+        </div>
+        <div style="border:1px solid #ddd; padding:10px; border-radius:6px; width:220px; text-align:center;">
+            <div style="font-size:14px; color:#666;">Sales (30 days)</div>
+            <div style="font-size:16px;">Count: <strong>@ViewBag.SalesCount30</strong></div>
+            <div style="font-size:18px;">Total: <strong>@String.Format("{0:C}", ViewBag.SalesTotal30)</strong></div>
+        </div>
+        <div style="border:1px solid #ddd; padding:10px; border-radius:6px; width:220px; text-align:center;">
+            <div style="font-size:14px; color:#666;">Reports</div>
+            <div style="margin-top:6px;"><a href="/Admin/ProductStock">Product Stock</a></div>
+            <div><a href="/Admin/SalesByDate">Sales By Date</a></div>
+            <div><a href="/Admin/InventoryAdjustmentHistory">Inventory History</a></div>
+        </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/Users" style="text-decoration: none; color: inherit;">
+                <h3>👤 Manage Users</h3>
+                <p>View, add, edit, or delete users.</p>
+            </a>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/Products" style="text-decoration: none; color: inherit;">
+                <h3>📦 Manage Products</h3>
+                <p>View, add, edit, or delete products.</p>
+            </a>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/Categories" style="text-decoration: none; color: inherit;">
+                <h3>🗂 Manage Categories</h3>
+                <p>Organize products into categories.</p>
+            </a>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/Suppliers" style="text-decoration: none; color: inherit;">
+                <h3>🚚 Manage Suppliers</h3>
+                <p>View, add, edit, or delete suppliers.</p>
+            </a>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/AddTransaction" style="text-decoration: none; color: inherit;">
+                <h3>💳 Transactions</h3>
+                <p>Create and manage sales transactions.</p>
+            </a>
+        </div>
+    </div>
+
+    <h3>Recent activity</h3>
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped" style="width:100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background:#f5f5f5; text-align:left;">
+                    <th style="padding:6px; border:1px solid #ddd;">Time</th>
+                    <th style="padding:6px; border:1px solid #ddd;">User</th>
+                    <th style="padding:6px; border:1px; border:1px solid #ddd;">Action</th>
+                    <th style="padding:6px; border:1px solid #ddd;">Entity</th>
+                    <th style="padding:6px; border:1px solid #ddd;">Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var l in Model)
+                {
+                    <tr>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.CreatedAt.ToString("g")</td>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.Username</td>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.Action</td>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.Entity @((l.EntityId.HasValue) ? ("#" + l.EntityId.Value.ToString()) : "")</td>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.Details</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No recent activity.</p>
+    }
+}
+else
+{
+    <h2>Staff Dashboard</h2>
+    <p>Welcome, <strong>@username</strong></p>
+
+    <div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
+        <div style="border:1px solid #ddd; padding:12px; border-radius:6px; width:200px; text-align:center;">
+            <a href="/Admin/Products" style="text-decoration:none; color:inherit;"><strong>Products</strong><div style="font-size:12px; color:#666;">Browse products</div></a>
+        </div>
+        <div style="border:1px solid #ddd; padding:12px; border-radius:6px; width:200px; text-align:center;">
+            <a href="/Admin/AddTransaction" style="text-decoration:none; color:inherit;"><strong>New Sale</strong><div style="font-size:12px; color:#666;">Create transaction / POS</div></a>
+        </div>
+        <div style="border:1px solid #ddd; padding:12px; border-radius:6px; width:200px; text-align:center;">
+            <a href="/Admin/ProductStock" style="text-decoration:none; color:inherit;"><strong>Product Stock</strong><div style="font-size:12px; color:#666;">Check stock levels</div></a>
+        </div>
+        <div style="border:1px solid #ddd; padding:12px; border-radius:6px; width:200px; text-align:center;">
+            <a href="/Admin/SalesByDate" style="text-decoration:none; color:inherit;"><strong>Sales</strong><div style="font-size:12px; color:#666;">View sales reports</div></a>
+        </div>
+    </div>
+
+    <h4>Your recent activity</h4>
+    var items = (Model ?? Enumerable.Empty<InventorySystemWeb.Models.AuditLogViewModel>())
+                .Where(x => string.Equals(x.Username, username, StringComparison.OrdinalIgnoreCase))
+                .OrderByDescending(x => x.CreatedAt)
+                .Take(8)
+                .ToList();
+    if (items.Any())
+    {
+        <table class="table table-sm">
+            <thead>
+                <tr><th>Time</th><th>Action</th><th>Entity</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var it in items)
+                {
+                    <tr>
+                        <td>@it.CreatedAt.ToString("g")</td>
+                        <td>@it.Action</td>
+                        <td>@it.Entity @((it.EntityId.HasValue)?("#"+it.EntityId.Value):"")</td>
+                        <td>@it.Details</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No recent activity for your account.</p>
+    }
+}

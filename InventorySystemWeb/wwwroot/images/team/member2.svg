@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#FFF4E6"/>
+  <circle cx="60" cy="40" r="28" fill="#F59E0B" />
+  <text x="60" y="76" font-size="22" fill="#1F2937" text-anchor="middle">BR</text>
+</svg>

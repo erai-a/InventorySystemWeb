@@ -1,0 +1,33 @@
+﻿using System.Data.OleDb;
+
+namespace InventorySystemWeb.Data
+{
+    public class DbHelper
+    {
+        // Use relative path to avoid OneDrive/permission issues
+        private static string connString =
+            @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=Database\InventorySystem_be.accdb;";
+
+        public static OleDbConnection GetConnection()
+        {
+            return new OleDbConnection(connString);
+        }
+
+        // Optional: Test connection
+        public static void TestConnection()
+        {
+            using (var con = GetConnection())
+            {
+                try
+                {
+                    con.Open();
+                    Console.WriteLine("Connection OK!");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+            }
+        }
+    }
+}

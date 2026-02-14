@@ -1,0 +1,22 @@
+﻿<h2>Categories</h2>
+<a href="/Admin/AddCategory">Add Category</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Name</td>
+            <td>@c.Description</td>
+            <td>
+                <a href="/Admin/EditCategory/@c.Id">Edit</a> |
+                <a href="/Admin/DeleteCategory/@c.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

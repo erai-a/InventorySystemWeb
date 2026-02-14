@@ -1,0 +1,224 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@model IEnumerable<dynamic>
+
+@{
+    // parse start/end from ViewBag (controller sets them)
+    DateTime start = DateTime.Now.AddDays(-30);
+    DateTime end = DateTime.Now;
+    try { start = ViewBag.Start != null ? DateTime.Parse(ViewBag.Start.ToString()) : start; } catch { }
+    try { end = ViewBag.End != null ? DateTime.Parse(ViewBag.End.ToString()) : end; } catch { }
+
+    // build a strongly-typed list of transactions to avoid dynamic binder issues
+    var txnsList = new List<(int Id, DateTime Date, decimal Total)>();
+    foreach (var t in (Model ?? Enumerable.Empty<dynamic>()))
+    {
+        int id = 0;
+        DateTime date = DateTime.MinValue;
+        decimal total = 0m;
+        try { id = Convert.ToInt32(t.Id); } catch { }
+        try { date = Convert.ToDateTime(t.Date); } catch { }
+        try { total = t.Total != null ? Convert.ToDecimal(t.Total) : 0m; } catch { total = 0m; }
+        txnsList.Add((id, date, total));
+    }
+
+    // build labels for full range and totals per day
+    var labels = new List<string>();
+    var totals = new List<double>();
+    for (var d = start.Date; d <= end.Date; d = d.AddDays(1))
+    {
+        labels.Add(d.ToString("yyyy-MM-dd"));
+        decimal daySum = txnsList.Where(x => x.Date.Date == d).Sum(x => x.Total);
+        totals.Add((double)daySum);
+    }
+
+    var chartPayload = new { labels = labels.ToArray(), totals = totals.ToArray() };
+    var chartJson = System.Text.Json.JsonSerializer.Serialize(chartPayload);
+
+    // default page size (client-side can change)
+    int defaultPageSize = 10;
+}
+
+<h2>Sales By Date</h2>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <label class="form-label">Start</label>
+        <input type="date" name="start" value="@start.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">End</label>
+        <input type="date" name="end" value="@end.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-auto align-self-end">
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </div>
+</form>
+
+<!-- Two-column layout using explicit flexbox to ensure side-by-side; nowrap to avoid wrapping on wide screens -->
+<div style="display:flex; gap:16px; flex-wrap:nowrap; align-items:flex-start; overflow-x:auto;">
+    <!-- Left: data table + pagination (60%) -->
+    <div style="flex:0 0 60%; min-width:360px;">
+        <div class="admin-card" style="padding:0; margin-bottom:16px; height:100%; display:flex; flex-direction:column;">
+            <div style="padding:16px; flex:1 1 auto; display:flex; flex-direction:column;">
+                <h5 style="margin-bottom:12px">Transactions</h5>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <label class="form-label me-2">Show</label>
+                        <select id="pageSize" class="form-select d-inline-block" style="width:auto;">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                        <span class="ms-2">rows</span>
+                    </div>
+                    <div id="pagination" class="btn-group" role="group" aria-label="pagination">
+                        <!-- JS will populate pagination buttons -->
+                    </div>
+                </div>
+
+                <div style="overflow:auto; flex:1 1 auto;">
+                    <table class="table table-striped table-bordered" id="txnsTable">
+                        <thead>
+                        <tr>
+                            <th style="width:120px">Transaction ID</th>
+                            <th>Date</th>
+                            <th style="width:140px">Total</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var t in txnsList.OrderByDescending(x => x.Date))
+                        {
+                            <tr data-datetime="@t.Date.ToString("o")">
+                                <td>@t.Id</td>
+                                <td>@String.Format("{0:yyyy-MM-dd HH:mm}", t.Date)</td>
+                                <td>@String.Format("{0:C}", t.Total)</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-end mt-2">
+                    <small id="pageInfo" class="text-muted"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: chart (40%) -->
+    <div style="flex:0 0 40%; min-width:360px;">
+        <div class="admin-card" style="height:100%; display:flex;">
+            <div style="padding:16px; width:100%; display:flex; flex-direction:column;">
+                <h5>Sales (by date)</h5>
+                <div style="flex:1 1 auto; min-height:280px;">
+                    <div style="height:420px; width:100%;">
+                        <canvas id="salesByDateChart" style="width:100%; height:100%; display:block;"></canvas>
+                    </div>
+                </div>
+                <div style="font-size:13px; color:#666; margin-top:8px;">Range: <strong>@start.ToString("yyyy-MM-dd")</strong> — <strong>@end.ToString("yyyy-MM-dd")</strong></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    (function(){
+        // Pagination logic (client-side)
+        try {
+            var table = document.getElementById('txnsTable');
+            var tbody = table.querySelector('tbody');
+            var rows = Array.from(tbody.querySelectorAll('tr'));
+            var pageSizeSelect = document.getElementById('pageSize');
+            var pagination = document.getElementById('pagination');
+            var pageInfo = document.getElementById('pageInfo');
+
+            function renderPageControls(currentPage, totalPages) {
+                pagination.innerHTML = '';
+
+                var prev = document.createElement('button');
+                prev.className = 'btn btn-outline-secondary';
+                prev.textContent = '<';
+                prev.disabled = currentPage <= 1;
+                prev.onclick = function() { goToPage(currentPage - 1); };
+                pagination.appendChild(prev);
+
+                // show a small range of page numbers
+                var start = Math.max(1, currentPage - 3);
+                var end = Math.min(totalPages, currentPage + 3);
+                for (var p = start; p <= end; p++) {
+                    (function(page){
+                        var b = document.createElement('button');
+                        b.className = 'btn ' + (page === currentPage ? 'btn-primary' : 'btn-outline-secondary');
+                        b.textContent = page;
+                        b.onclick = function() { goToPage(page); };
+                        pagination.appendChild(b);
+                    })(p);
+                }
+
+                var next = document.createElement('button');
+                next.className = 'btn btn-outline-secondary';
+                next.textContent = '>';
+                next.disabled = currentPage >= totalPages;
+                next.onclick = function() { goToPage(currentPage + 1); };
+                pagination.appendChild(next);
+
+                pageInfo.textContent = 'Page ' + currentPage + ' of ' + totalPages + ' (' + rows.length + ' rows)';
+            }
+
+            function goToPage(page) {
+                var pageSize = parseInt(pageSizeSelect.value, 5) || @defaultPageSize;
+                var totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+                if (page < 1) page = 1;
+                if (page > totalPages) page = totalPages;
+
+                // hide all
+                rows.forEach(function(r){ r.style.display = 'none'; });
+                // show slice
+                var start = (page - 1) * pageSize;
+                var end = Math.min(rows.length, start + pageSize);
+                for (var i = start; i < end; i++) rows[i].style.display = '';
+
+                renderPageControls(page, totalPages);
+            }
+
+            // bind events
+            pageSizeSelect.addEventListener('change', function(){ goToPage(1); });
+
+            // initial
+            goToPage(1);
+        } catch(e) { console && console.error(e); }
+
+        // Chart rendering
+        try {
+            var payload = @Html.Raw(chartJson);
+            var ctx = document.getElementById('salesByDateChart');
+            if (ctx && payload) {
+                new Chart(ctx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: payload.labels,
+                        datasets: [{
+                            label: 'Daily sales',
+                            data: payload.totals,
+                            backgroundColor: 'rgba(54,162,235,0.1)',
+                            borderColor: '#36a2eb',
+                            fill: true,
+                            tension: 0.2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } },
+                        scales: {
+                            x: { title: { display: true, text: 'Date' } },
+                            y: { title: { display: true, text: 'Total' }, beginAtZero: true }
+                        }
+                    }
+                });
+            }
+        } catch(e) { console && console.error(e); }
+    })();
+</script>

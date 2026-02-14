@@ -1,0 +1,38 @@
+@model dynamic
+@{
+    var isEdit = Model != null && Model.Id != null;
+    var action = isEdit ? "EditSupplier" : "AddSupplier";
+}
+
+@using (Html.BeginForm(action, "Admin", FormMethod.Post, new { @id = "supplier-form" }))
+{
+    @Html.AntiForgeryToken()
+    @if (isEdit)
+    {
+        <input type="hidden" name="id" value="@Model.Id" />
+    }
+
+    <div class="mb-3">
+        <label class="form-label">Name:</label>
+        <input name="name" value="@(Model?.Name ?? string.Empty)" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Contact Person:</label>
+        <input name="contact" value="@(Model?.Contact ?? string.Empty)" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Phone:</label>
+        <input name="phone" value="@(Model?.Phone ?? string.Empty)" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email:</label>
+        <input name="email" value="@(Model?.Email ?? string.Empty)" class="form-control" />
+    </div>
+    <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Update" : "Save")</button>
+    </div>
+}
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

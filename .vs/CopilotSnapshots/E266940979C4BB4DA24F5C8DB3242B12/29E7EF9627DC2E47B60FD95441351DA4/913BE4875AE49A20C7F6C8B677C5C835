@@ -1,0 +1,157 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@model IEnumerable<InventorySystemWeb.Models.ProductViewModel>
+
+@{
+    // Build strongly-typed list to avoid dynamics
+    var items = (Model ?? Enumerable.Empty<InventorySystemWeb.Models.ProductViewModel>())
+                .Select(p => new { Id = p.Id, Name = p.Name ?? "", Category = p.CategoryName ?? "", Supplier = p.SupplierName ?? "", Price = p.Price, Stock = p.Stock, ReorderLevel = p.ReorderLevel })
+                .OrderByDescending(p => p.Stock).ToList();
+
+    // Prepare chart data: product names and stock counts (limit if too many)
+    var labels = items.Select(i => i.Name).ToArray();
+    var stocks = items.Select(i => (double)i.Stock).ToArray();
+    var chartPayload = new { labels = labels, stocks = stocks };
+    var chartJson = System.Text.Json.JsonSerializer.Serialize(chartPayload);
+
+    int defaultPageSize = 10;
+}
+
+<h2>Product Stock Report</h2>
+
+<div style="display:flex; gap:16px; flex-wrap:nowrap; align-items:flex-start; overflow-x:auto;">
+    <!-- Left: table -->
+    <div style="flex:0 0 60%; min-width:360px;">
+        <div class="admin-card" style="padding:0; height:100%; display:flex; flex-direction:column;">
+            <div style="padding:16px; flex:1 1 auto; display:flex; flex-direction:column;">
+                <h5 style="margin-bottom:12px">Products</h5>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <label class="form-label me-2">Show</label>
+                        <select id="pageSize" class="form-select d-inline-block" style="width:auto;">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                        <span class="ms-2">rows</span>
+                    </div>
+                    <div id="pagination" class="btn-group" role="group" aria-label="pagination"></div>
+                </div>
+
+                <div style="overflow:auto; flex:1 1 auto;">
+                    <table class="table table-striped table-bordered" id="productsTable">
+                        <thead>
+                            <tr>
+                                <th style="width:80px">Id</th>
+                                <th>Name</th>
+                                <th style="width:140px">Category</th>
+                                <th style="width:140px">Supplier</th>
+                                <th style="width:100px">Price</th>
+                                <th style="width:100px">Stock</th>
+                                <th style="width:120px">Reorder Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in items)
+                            {
+                                <tr>
+                                    <td>@p.Id</td>
+                                    <td>@p.Name</td>
+                                    <td>@p.Category</td>
+                                    <td>@p.Supplier</td>
+                                    <td>@String.Format("{0:C}", p.Price)</td>
+                                    <td>@p.Stock</td>
+                                    <td>@p.ReorderLevel</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-end mt-2"><small id="pageInfo" class="text-muted"></small></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: chart -->
+    <div style="flex:0 0 40%; min-width:360px;">
+        <div class="admin-card" style="height:100%; display:flex;">
+            <div style="padding:16px; width:100%; display:flex; flex-direction:column;">
+                <h5>Stock levels</h5>
+                <div style="flex:1 1 auto; min-height:280px;">
+                    <div style="height:420px; width:100%;">
+                        <canvas id="productStockChart" style="width:100%; height:100%; display:block;"></canvas>
+                    </div>
+                </div>
+                <div style="font-size:13px; color:#666; margin-top:8px;">Showing products ordered by stock (descending)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(function(){
+    // Client-side pagination (products table)
+    try {
+        var table = document.getElementById('productsTable');
+        var tbody = table.querySelector('tbody');
+        var rows = Array.from(tbody.querySelectorAll('tr'));
+        var pageSizeSelect = document.getElementById('pageSize');
+        var pagination = document.getElementById('pagination');
+        var pageInfo = document.getElementById('pageInfo');
+
+        function renderControls(page, totalPages){
+            pagination.innerHTML = '';
+            var prev = document.createElement('button'); prev.className='btn btn-outline-secondary'; prev.textContent='<'; prev.disabled = page<=1; prev.onclick=function(){ goToPage(page-1); }; pagination.appendChild(prev);
+            var start = Math.max(1, page-3); var end = Math.min(totalPages, page+3);
+            for(var p=start;p<=end;p++){ (function(pp){ var b=document.createElement('button'); b.className='btn '+(pp===page?'btn-primary':'btn-outline-secondary'); b.textContent=pp; b.onclick=function(){ goToPage(pp); }; pagination.appendChild(b); })(p); }
+            var next = document.createElement('button'); next.className='btn btn-outline-secondary'; next.textContent='>'; next.disabled = page>=totalPages; next.onclick=function(){ goToPage(page+1); }; pagination.appendChild(next);
+            pageInfo.textContent = 'Page ' + page + ' of ' + totalPages + ' (' + rows.length + ' rows)';
+        }
+
+        function goToPage(page){
+            var pageSize = parseInt(pageSizeSelect.value, 10) || @defaultPageSize;
+            var totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+            if(page<1) page=1; if(page>totalPages) page=totalPages;
+            rows.forEach(function(r){ r.style.display='none'; });
+            var start=(page-1)*pageSize; var end=Math.min(rows.length, start+pageSize);
+            for(var i=start;i<end;i++) rows[i].style.display='';
+            renderControls(page, totalPages);
+        }
+
+        pageSizeSelect.addEventListener('change', function(){ goToPage(1); });
+        goToPage(1);
+    } catch(e){ console && console.error(e); }
+
+    // Chart: product stock bar chart
+    try {
+        var payload = @Html.Raw(chartJson);
+        var ctx = document.getElementById('productStockChart');
+        if (ctx && payload) {
+            new Chart(ctx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: payload.labels,
+                    datasets: [{
+                        label: 'Stock',
+                        data: payload.stocks,
+                        backgroundColor: 'rgba(54,162,235,0.6)',
+                        borderColor: '#36a2eb',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { maxRotation: 45, autoSkip: true }, title: { display: true, text: 'Product' } },
+                        y: { beginAtZero: true, title: { display: true, text: 'Stock' } }
+                    }
+                }
+            });
+        }
+    } catch(e){ console && console.error(e); }
+})();
+</script>

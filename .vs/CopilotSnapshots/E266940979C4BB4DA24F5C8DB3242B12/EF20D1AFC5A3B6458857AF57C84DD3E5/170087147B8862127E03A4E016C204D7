@@ -1,0 +1,14 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  "ConnectionStrings": {
+    "AccessConn": "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\\Users\\shera\\OneDrive\\Documents\\DSA\\InventorySystemWeb\\InventorySystem.accdb"
+  }
+
+}

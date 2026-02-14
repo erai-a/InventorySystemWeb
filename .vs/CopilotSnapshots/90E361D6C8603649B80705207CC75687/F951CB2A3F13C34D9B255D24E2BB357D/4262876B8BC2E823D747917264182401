@@ -1,0 +1,21 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+
+<h2>Low Stock Alerts</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+    <tr>
+        <th>Product</th>
+        <th>Stock</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.name</td>
+            <td>@p.stock</td>
+        </tr>
+    }
+    </tbody>
+</table>

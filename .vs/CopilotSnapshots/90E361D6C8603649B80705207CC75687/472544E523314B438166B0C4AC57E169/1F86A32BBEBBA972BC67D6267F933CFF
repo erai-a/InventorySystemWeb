@@ -1,0 +1,23 @@
+﻿@{
+    var path = Context?.Request?.Path.Value ?? string.Empty;
+    Func<string, string> IsActive = url => path.StartsWith(url, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+}
+
+<nav class="nav flex-column">
+    <a class="nav-link @IsActive("/Admin/Dashboard")" href="/Admin/Dashboard"><span class="me-2">🏠</span><span class="link-text">Dashboard</span></a>
+    <a class="nav-link @IsActive("/Admin/Users")" href="/Admin/Users"><span class="me-2">👥</span><span class="link-text">Users</span></a>
+    <a class="nav-link @IsActive("/Admin/Products")" href="/Admin/Products"><span class="me-2">📦</span><span class="link-text">Products</span></a>
+    <a class="nav-link @IsActive("/Admin/Categories")" href="/Admin/Categories"><span class="me-2">🗂</span><span class="link-text">Categories</span></a>
+    <a class="nav-link @IsActive("/Admin/Suppliers")" href="/Admin/Suppliers"><span class="me-2">🚚</span><span class="link-text">Suppliers</span></a>
+    <a class="nav-link @IsActive("/Admin/AddTransaction")" href="/Admin/AddTransaction"><span class="me-2">💳</span><span class="link-text">Transactions</span></a>
+
+    <hr />
+    <a class="nav-link @IsActive("/Admin/ProductStock")" href="/Admin/ProductStock"><span class="me-2">📊</span><span class="link-text">Product Stock</span></a>
+    <a class="nav-link @IsActive("/Admin/SalesByDate")" href="/Admin/SalesByDate"><span class="me-2">🧾</span><span class="link-text">Sales</span></a>
+    <a class="nav-link @IsActive("/Admin/InventoryAdjustmentHistory")" href="/Admin/InventoryAdjustmentHistory"><span class="me-2">🕒</span><span class="link-text">Inventory History</span></a>
+
+    <div class="mt-auto">
+        <hr />
+        <a class="nav-link text-danger" href="/Account/Logout"><span class="me-2">🚪</span><span class="link-text">Logout</span></a>
+    </div>
+</nav>

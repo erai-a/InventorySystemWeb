@@ -1,0 +1,30 @@
+@model dynamic
+@{
+    var isEdit = Model != null && Model.Id != null;
+    var action = isEdit ? "EditCategory" : "AddCategory";
+}
+
+@using (Html.BeginForm(action, "Admin", FormMethod.Post, new { @id = "category-form" }))
+{
+    @Html.AntiForgeryToken()
+    @if (isEdit)
+    {
+        <input type="hidden" name="id" value="@Model.Id" />
+    }
+
+    <div class="mb-3">
+        <label class="form-label">Name:</label>
+        <input name="name" value="@(Model?.Name ?? string.Empty)" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description:</label>
+        <input name="description" value="@(Model?.Description ?? string.Empty)" class="form-control" />
+    </div>
+    <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Update" : "Save")</button>
+    </div>
+}
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

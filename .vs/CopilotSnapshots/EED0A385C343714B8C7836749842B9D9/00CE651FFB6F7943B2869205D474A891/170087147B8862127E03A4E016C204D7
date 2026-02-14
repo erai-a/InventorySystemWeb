@@ -1,0 +1,22 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  "ConnectionStrings": {
+    "AccessConn": "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\\Users\\shera\\OneDrive\\Documents\\DSA\\InventorySystemWeb\\InventorySystem.accdb"
+  },
+
+  "Smtp": {
+    "Host": "smtp.gmail.com",
+    "Port": 587,
+    "User": "sherwinabiang1007@gmail.com",
+    "Pass": "epqo dqak vkws ajlz",
+    "From": "sherwinabiang1007@gmail.com"
+  }
+
+}

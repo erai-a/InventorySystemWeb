@@ -1,0 +1,28 @@
+﻿@model IEnumerable<InventorySystemWeb.Models.ProductViewModel>
+
+<h2>Product Stock Report</h2>
+
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Supplier</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Reorder Level</th>
+    </tr>
+
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.Name</td>
+            <td>@p.CategoryName</td>
+            <td>@p.SupplierName</td>
+            <td>@p.Price</td>
+            <td>@p.Stock</td>
+            <td>@p.ReorderLevel</td>
+        </tr>
+    }
+</table>

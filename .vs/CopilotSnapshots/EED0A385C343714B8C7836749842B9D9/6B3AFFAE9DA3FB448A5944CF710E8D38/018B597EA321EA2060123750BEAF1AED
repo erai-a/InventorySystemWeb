@@ -1,0 +1,147 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var role = Context?.Session?.GetString("role") ?? string.Empty;
+    bool isAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+    bool isStaff = string.Equals(role, "Staff", StringComparison.OrdinalIgnoreCase);
+}
+@model IEnumerable<InventorySystemWeb.Models.ProductViewModel>
+
+<h2>Products</h2>
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <div>
+        @if (isAdmin)
+        {
+            <a class="btn btn-primary" href="@Url.Action("AddProduct", "Admin")">Add New Product</a>
+        }
+    </div>
+    <div>
+        <input id="productSearch" class="form-control form-control-sm" placeholder="Search products..." style="min-width:220px; max-width:360px;" />
+    </div>
+</div>
+
+<div class="side-by-side">
+    <div class="left-col">
+        <div class="admin-card">
+            <div style="padding:6px;">
+                <table class="table table-striped table-bordered" id="productsTable">
+                    <thead>
+                    <tr>
+                        <th style="width:1%">#</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Supplier</th>
+                        <th style="width:120px">Price</th>
+                        <th style="width:100px">Stock</th>
+                        <th style="width:140px">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var p in Model ?? Enumerable.Empty<InventorySystemWeb.Models.ProductViewModel>())
+                    {
+                        <tr>
+                            <td>@p.Id</td>
+                            <td class="prod-name">@p.Name</td>
+                            <td>@p.CategoryName</td>
+                            <td>@p.SupplierName</td>
+                            <td>@String.Format("{0:C}", p.Price)</td>
+                            <td class="prod-stock">@p.Stock</td>
+                            <td>
+                                <a class="btn btn-sm btn-info" href="@Url.Action("EditProduct", "Admin", new { id = p.Id })">View</a>
+                                @if (isAdmin || isStaff)
+                                {
+                                    <a class="btn btn-sm btn-secondary" href="@Url.Action("EditProduct", "Admin", new { id = p.Id })">Edit</a>
+                                }
+                                @if (isAdmin)
+                                {
+                                    <a class="btn btn-sm btn-danger" href="@Url.Action("DeleteProduct", "Admin", new { id = p.Id })" onclick="return confirm('Are you sure?')">Delete</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-col">
+        <div class="admin-card">
+            <div style="padding:12px; display:flex; flex-direction:column; height:100%;">
+                <h5 style="margin-bottom:10px">Stock Overview</h5>
+                <div style="flex:1 1 auto; min-height:260px;">
+                    <div class="chart-wrapper">
+                        <canvas id="productStockChart" style="width:100%; height:100%;"></canvas>
+                    </div>
+                </div>
+                <div class="mt-2 small text-muted">Shows stock levels for visible products.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function(){
+            try{
+                // simple client-side search
+                var search = document.getElementById('productSearch');
+                var table = document.getElementById('productsTable');
+                var tbody = table.querySelector('tbody');
+                search?.addEventListener('input', function(){
+                    var q = (this.value || '').toLowerCase();
+                    Array.from(tbody.querySelectorAll('tr')).forEach(function(r){
+                        var name = (r.querySelector('.prod-name')?.textContent || '').toLowerCase();
+                        var supplier = (r.children[3]?.textContent || '').toLowerCase();
+                        var cat = (r.children[2]?.textContent || '').toLowerCase();
+                        var show = !q || name.indexOf(q) !== -1 || supplier.indexOf(q) !== -1 || cat.indexOf(q) !== -1;
+                        r.style.display = show ? '' : 'none';
+                    });
+                    renderChart();
+                });
+
+                // gather product names and stock values for chart
+                function gatherData(){
+                    var rows = Array.from(tbody.querySelectorAll('tr')).filter(function(r){ return r.style.display !== 'none'; });
+                    var names = rows.map(function(r){ return (r.querySelector('.prod-name')?.textContent || '').trim(); }).slice(0,20);
+                    var stocks = rows.map(function(r){ return parseInt((r.querySelector('.prod-stock')?.textContent || '0'),10) || 0; }).slice(0,20);
+                    return { names: names, stocks: stocks };
+                }
+
+                var ctx = document.getElementById('productStockChart');
+                var chart = null;
+                function renderChart(){
+                    var d = gatherData();
+                    if (!ctx) return;
+                    if (chart) {
+                        chart.data.labels = d.names;
+                        chart.data.datasets[0].data = d.stocks;
+                        chart.update();
+                        return;
+                    }
+
+                    chart = new Chart(ctx.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: d.names,
+                            datasets: [{
+                                label: 'Stock',
+                                data: d.stocks,
+                                backgroundColor: 'rgba(54,162,235,0.7)'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: { x: { ticks: { autoSkip: false } }, y: { beginAtZero:true } }
+                        }
+                    });
+                }
+
+                // initial render
+                renderChart();
+            } catch(e){ console && console.error(e); }
+        })();
+    </script>
+}

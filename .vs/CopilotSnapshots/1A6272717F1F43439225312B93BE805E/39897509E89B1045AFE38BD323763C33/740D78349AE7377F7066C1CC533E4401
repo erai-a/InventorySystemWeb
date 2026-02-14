@@ -1,0 +1,31 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+
+<h2>About Us</h2>
+
+<div class="admin-card" style="padding:18px; margin-bottom:16px;">
+    <p>This Inventory Management System was created to help small businesses track products, suppliers, and transactions with a simple and reliable web interface.</p>
+
+    <h5>Development Team</h5>
+    <p>The system was developed by a small team of engineers and contributors. Below are the core roles involved in the project:</p>
+
+    <ul>
+        <li><strong>Project Lead</strong> — responsible for architecture and project direction.</li>
+        <li><strong>Backend Developer</strong> — implemented data access, controllers, and business logic (.NET 8, OleDb).</li>
+        <li><strong>Frontend Developer</strong> — implemented Razor views, layout, and charts (Chart.js).</li>
+        <li><strong>QA & Documentation</strong> — testing and writing documentation for setup and usage.</li>
+        <li><strong>DevOps</strong> — build, deployment, and environment configuration.</li>
+    </ul>
+
+    <h5>Technologies</h5>
+    <ul>
+        <li>.NET 8 and Razor Pages / MVC patterns</li>
+        <li>Chart.js for interactive charts</li>
+        <li>OleDb for database access (MS Access or compatible)</li>
+        <li>Bootstrap for layout and responsive UI</li>
+    </ul>
+
+    <h5>Getting Involved</h5>
+    <p>If you'd like to contribute or report issues, please contact the repository owner or open an issue in the project's issue tracker. Contributions are welcome: code, documentation, tests, and translations all help improve the project.</p>
+
+    <div style="margin-top:12px; color:#666; font-size:13px;">Version: <strong>1.0</strong></div>
+</div>

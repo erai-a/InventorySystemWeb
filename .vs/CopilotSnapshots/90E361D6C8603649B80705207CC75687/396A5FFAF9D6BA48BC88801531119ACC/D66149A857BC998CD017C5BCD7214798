@@ -1,0 +1,38 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model IEnumerable<InventorySystemWeb.Models.ProductViewModel>
+
+<h2>Products</h2>
+<a class="btn btn-primary mb-2" href="@Url.Action("AddProduct", "Admin")">Add New Product</a>
+
+<table class="table table-striped table-bordered">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Supplier</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Reorder Level</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>@p.CategoryName</td>
+            <td>@p.SupplierName</td>
+            <td>@String.Format("{0:C}", p.Price)</td>
+            <td>@p.Stock</td>
+            <td>@p.ReorderLevel</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" href="@Url.Action("EditProduct", "Admin", new { id = p.Id })">Edit</a>
+                <a class="btn btn-sm btn-danger" href="@Url.Action("DeleteProduct", "Admin", new { id = p.Id })" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

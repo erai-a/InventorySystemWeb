@@ -1,0 +1,107 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@model IEnumerable<dynamic>
+
+@{
+    // parse start/end from ViewBag (controller sets them)
+    DateTime start = DateTime.Now.AddDays(-30);
+    DateTime end = DateTime.Now;
+    try { start = ViewBag.Start != null ? DateTime.Parse(ViewBag.Start.ToString()) : start; } catch { }
+    try { end = ViewBag.End != null ? DateTime.Parse(ViewBag.End.ToString()) : end; } catch { }
+
+    // ensure model is safe to iterate
+    var txns = (Model ?? Enumerable.Empty<dynamic>()).Select(t => new {
+        Id = (int)t.Id,
+        Date = (DateTime)t.Date,
+        Total = t.Total != null ? Convert.ToDecimal(t.Total) : 0m
+    }).ToList();
+
+    // build labels for full range and totals per day
+    var labels = new List<string>();
+    var totals = new List<decimal>();
+    for (var d = start.Date; d <= end.Date; d = d.AddDays(1))
+    {
+        labels.Add(d.ToString("yyyy-MM-dd"));
+        var sum = txns.Where(x => x.Date.Date == d).Sum(x => x.Total);
+        totals.Add(sum);
+    }
+
+    var chartPayload = new { labels = labels.ToArray(), totals = totals.Select(t => (double)t).ToArray() };
+    var chartJson = System.Text.Json.JsonSerializer.Serialize(chartPayload);
+}
+
+<h2>Sales By Date</h2>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <label class="form-label">Start</label>
+        <input type="date" name="start" value="@start.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">End</label>
+        <input type="date" name="end" value="@end.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-auto align-self-end">
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </div>
+</form>
+
+<div class="admin-card" style="margin-bottom:18px;">
+    <h5>Sales (by date)</h5>
+    <div class="chart-wrapper chart-wrapper--wide"><canvas id="salesByDateChart"></canvas></div>
+    <div style="font-size:13px; color:#666; margin-top:8px;">Range: <strong>@start.ToString("yyyy-MM-dd")</strong> — <strong>@end.ToString("yyyy-MM-dd")</strong></div>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+    <tr>
+        <th>Transaction ID</th>
+        <th>Date</th>
+        <th>Total</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var t in txns.OrderByDescending(x => x.Date))
+    {
+        <tr>
+            <td>@t.Id</td>
+            <td>@String.Format("{0:yyyy-MM-dd HH:mm}", t.Date)</td>
+            <td>@String.Format("{0:C}", t.Total)</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    (function(){
+        try {
+            var payload = @Html.Raw(chartJson);
+            var ctx = document.getElementById('salesByDateChart');
+            if (ctx && payload) {
+                new Chart(ctx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: payload.labels,
+                        datasets: [{
+                            label: 'Daily sales',
+                            data: payload.totals,
+                            backgroundColor: 'rgba(54,162,235,0.1)',
+                            borderColor: '#36a2eb',
+                            fill: true,
+                            tension: 0.2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } },
+                        scales: {
+                            x: { title: { display: true, text: 'Date' } },
+                            y: { title: { display: true, text: 'Total' }, beginAtZero: true }
+                        }
+                    }
+                });
+            }
+        } catch(e) { console && console.error(e); }
+    })();
+</script>

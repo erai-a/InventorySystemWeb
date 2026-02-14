@@ -1,0 +1,69 @@
+﻿@model InventorySystemWeb.Models.TransactionCreateViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<h2>Create Sale</h2>
+
+@if (TempData["Error"] != null)
+{
+    <p style="color:red">@TempData["Error"]</p>
+}
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div id="lines"></div>
+
+    <button type="button" id="addRow">Add Item</button>
+    <p>Total: <span id="total">0.00</span></p>
+
+    <button type="submit">Complete Sale</button>
+</form>
+
+<template id="productOptions">
+@foreach (var p in Model.Products ?? new List<SelectListItem>())
+{
+    <option value="@p.Value">@p.Text</option>
+}
+</template>
+
+@section Scripts {
+<script>
+    const tmpl = document.getElementById('productOptions').innerHTML;
+    let idx = 0;
+
+    function addLine(prod = '', qty = 1) {
+        const div = document.createElement('div');
+        div.className = 'line';
+        div.innerHTML = `
+            <select name="Lines[${idx}].ProductId">${tmpl}</select>
+            <input type="number" name="Lines[${idx}].Quantity" value="${qty}" min="1" />
+            <button type="button" onclick="this.parentElement.remove(); recalc()">Remove</button>
+        `;
+        document.getElementById('lines').appendChild(div);
+        if (prod) div.querySelector('select').value = prod;
+        div.querySelector('select').addEventListener('change', recalc);
+        div.querySelector('input').addEventListener('input', recalc);
+        idx++;
+        recalc();
+    }
+
+    document.getElementById('addRow').addEventListener('click', () => addLine());
+
+    // start with 1 row
+    addLine();
+
+    function recalc() {
+        let total = 0;
+        document.querySelectorAll('#lines .line').forEach(div => {
+            const s = div.querySelector('select');
+            const q = parseInt(div.querySelector('input').value) || 0;
+            const text = s.options[s.selectedIndex]?.text || '';
+            // text format: "ProductName (price)"; extract price between last parens
+            const m = text.match(/\(([^)]+)\)\s*$/);
+            const p = m ? parseFloat(m[1]) : 0;
+            total += p * q;
+        });
+        document.getElementById('total').textContent = total.toFixed(2);
+    }
+</script>
+}

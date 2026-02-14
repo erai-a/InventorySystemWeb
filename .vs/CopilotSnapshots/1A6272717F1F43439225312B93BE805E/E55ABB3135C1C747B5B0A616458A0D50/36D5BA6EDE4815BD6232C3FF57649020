@@ -1,0 +1,58 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+
+<h2>About Us</h2>
+
+<div class="admin-card" style="padding:18px; margin-bottom:16px;">
+    <p>This Inventory Management System was created to help small businesses track products, suppliers, and transactions with a simple and reliable web interface.</p>
+
+    <h5>Development Team</h5>
+    <div class="team-grid" style="display:flex; gap:16px; flex-wrap:wrap;">
+        <div class="team-member" style="width:180px; text-align:center;">
+            <img src="/images/team/member1.png" alt="Member 1" style="width:120px; height:120px; object-fit:cover; border-radius:50%; border:2px solid #e9ecef;" />
+            <div style="font-weight:600; margin-top:8px;">Abiang, Sherwin</div>
+            <div class="text-muted" style="font-size:13px;">Project Lead</div>
+            <div style="font-size:13px; color:#666; margin-top:6px;">Architecture, roadmap, and release management.</div>
+        </div>
+
+        <div class="team-member" style="width:180px; text-align:center;">
+            <img src="/images/team/member2.png" alt="Member 2" style="width:120px; height:120px; object-fit:cover; border-radius:50%; border:2px solid #e9ecef;" />
+            <div style="font-weight:600; margin-top:8px;">Balmonte, Rexter</div>
+            <div class="text-muted" style="font-size:13px;">Backend Developer</div>
+            <div style="font-size:13px; color:#666; margin-top:6px;">Data access, API endpoints, and business logic (.NET 8).</div>
+        </div>
+
+        <div class="team-member" style="width:180px; text-align:center;">
+            <img src="/images/team/member3.png" alt="Member 3" style="width:120px; height:120px; object-fit:cover; border-radius:50%; border:2px solid #e9ecef;" />
+            <div style="font-weight:600; margin-top:8px;">Gallego, Jean Richille</div>
+            <div class="text-muted" style="font-size:13px;">Frontend Developer</div>
+            <div style="font-size:13px; color:#666; margin-top:6px;">Razor views, client scripts, and UX improvements.</div>
+        </div>
+
+        <div class="team-member" style="width:180px; text-align:center;">
+            <img src="C:\Users\shera\OneDrive\Documents\DSA\InventorySystemWeb\InventorySystemWeb\images\teammember4.png" alt="Member 4" style="width:120px; height:120px; object-fit:cover; border-radius:50%; border:2px solid #e9ecef;" />
+            <div style="font-weight:600; margin-top:8px;">Gallego, John Raymond</div>
+            <div class="text-muted" style="font-size:13px;">QA & Documentation</div>
+            <div style="font-size:13px; color:#666; margin-top:6px;">Testing, bug reports, and developer docs.</div>
+        </div>
+
+        <div class="team-member" style="width:180px; text-align:center;">
+            <img src="C:\Users\shera\OneDrive\Documents\DSA\InventorySystemWeb\InventorySystemWeb\images\teammember5.png" alt="Member 5" style="width:120px; height:120px; object-fit:cover; border-radius:50%; border:2px solid #e9ecef;" />
+            <div style="font-weight:600; margin-top:8px;">Lapeña, Christian</div>
+            <div class="text-muted" style="font-size:13px;">DevOps</div>
+            <div style="font-size:13px; color:#666; margin-top:6px;">Build, CI, and deployment automation.</div>
+        </div>
+    </div>
+
+    <h5 style="margin-top:18px;">Technologies</h5>
+    <ul>
+        <li>.NET 8 and Razor Pages / MVC patterns</li>
+        <li>Chart.js for interactive charts</li>
+        <li>OleDb for database access (MS Access or compatible)</li>
+        <li>Bootstrap for layout and responsive UI</li>
+    </ul>
+
+    <h5 style="margin-top:12px;">Getting Involved</h5>
+    <p>If you'd like to contribute or report issues, please contact the repository owner or open an issue in the project's issue tracker. Contributions are welcome: code, documentation, tests, and translations all help improve the project.</p>
+
+    <div style="margin-top:12px; color:#666; font-size:13px;">Version: <strong>1.0</strong></div>
+</div>

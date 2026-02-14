@@ -1,0 +1,81 @@
+﻿-- Access SQL DDL for InventorySystem
+
+-- Categories
+CREATE TABLE Categories (
+    category_id AUTOINCREMENT PRIMARY KEY,
+    category_name TEXT(255) NOT NULL,
+    description TEXT(255)
+);
+
+-- Suppliers
+CREATE TABLE Suppliers (
+    supplier_id AUTOINCREMENT PRIMARY KEY,
+    supplier_name TEXT(255) NOT NULL,
+    contact_person TEXT(255),
+    phone TEXT(50),
+    email TEXT(255)
+);
+
+-- Users
+CREATE TABLE Users (
+    user_id AUTOINCREMENT PRIMARY KEY,
+    full_name TEXT(255) NOT NULL,
+    username TEXT(100) NOT NULL,
+    [password] TEXT(255) NOT NULL,
+    [role] TEXT(50) NOT NULL,
+    created_at DATETIME DEFAULT Now()
+);
+
+-- Products
+CREATE TABLE Products (
+    product_id AUTOINCREMENT PRIMARY KEY,
+    product_name TEXT(255) NOT NULL,
+    category_id LONG,
+    supplier_id LONG,
+    price CURRENCY,
+    stock_qty LONG DEFAULT 0,
+    reorder_level LONG DEFAULT 0,
+    date_added DATETIME DEFAULT Now()
+);
+
+-- Transactions
+CREATE TABLE Transactions (
+    transaction_id AUTOINCREMENT PRIMARY KEY,
+    transaction_date DATETIME,
+    user_id LONG,
+    total_amount CURRENCY
+);
+
+-- Transaction_Details
+CREATE TABLE Transaction_Details (
+    detail_id AUTOINCREMENT PRIMARY KEY,
+    transaction_id LONG,
+    product_id LONG,
+    quantity LONG,
+    unit_price CURRENCY,
+    subtotal CURRENCY
+);
+
+-- Inventory_Adjustments
+CREATE TABLE Inventory_Adjustments (
+    adjustment_id AUTOINCREMENT PRIMARY KEY,
+    product_id LONG,
+    adjustment_qty LONG,
+    reason TEXT(255),
+    adjustment_date DATETIME
+);
+
+-- Audit_Trail
+CREATE TABLE Audit_Trail (
+    audit_id AUTOINCREMENT PRIMARY KEY,
+    user_id LONG,
+    username TEXT(255),
+    action TEXT(255),
+    entity TEXT(255),
+    entity_id LONG,
+    details TEXT(1024),
+    created_at DATETIME
+);
+
+-- Add foreign keys where appropriate (Access requires relationships to be set in the GUI or using ALTER TABLE with constraints may be limited)
+-- Note: In MS Access, explicit FK constraints are often added via the relationships window. You can add them with SQL using ALTER TABLE if supported by your provider.

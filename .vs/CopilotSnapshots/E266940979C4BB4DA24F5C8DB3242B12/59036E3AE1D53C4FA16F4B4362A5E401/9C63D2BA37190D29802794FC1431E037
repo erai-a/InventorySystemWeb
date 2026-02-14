@@ -1,0 +1,246 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using System.Data.OleDb;
+using InventorySystemWeb.Data;
+using Microsoft.Extensions.Configuration;
+using System.Net;
+using System.Net.Mail;
+
+namespace InventorySystemWeb.Controllers
+{
+    public class AccountController : Controller
+    {
+        private readonly IConfiguration _config;
+
+        public AccountController(IConfiguration config)
+        {
+            _config = config;
+        }
+
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Login(string username, string password)
+        {
+            int? userId = null;
+            string role = null;
+            string email = null;
+
+            using (var con = DbHelper.GetConnection())
+            {
+                con.Open();
+                // select only known columns; some databases may not have an email column
+                string sql = "SELECT role, user_id FROM Users WHERE username=? AND password=?";
+                var cmd = new OleDbCommand(sql, con);
+                cmd.Parameters.AddWithValue("?", username);
+                cmd.Parameters.AddWithValue("?", password);
+
+                using var dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    role = dr["role"]?.ToString();
+                    userId = dr["user_id"] != DBNull.Value ? Convert.ToInt32(dr["user_id"]) : (int?)null;
+
+                    if (!string.IsNullOrEmpty(role))
+                    {
+                        // attempt to read email in a safe way (some schemas won't have this column)
+                        try
+                        {
+                            using var emailCmd = new OleDbCommand("SELECT email FROM Users WHERE username = ?", con);
+                            emailCmd.Parameters.AddWithValue("?", username);
+                            var emailObj = emailCmd.ExecuteScalar();
+                            if (emailObj != null && emailObj != DBNull.Value)
+                                email = emailObj.ToString();
+                        }
+                        catch
+                        {
+                            // missing email column or other DB issue: ignore and continue without email
+                            email = null;
+                        }
+
+                        // store pending login info in session until OTP verified
+                        HttpContext.Session.SetString("pending_username", username);
+                        HttpContext.Session.SetString("pending_role", role);
+
+                        // audit - log attempt (not yet final login)
+                        AuditService.Log(userId, username, "LoginOtpSent", "Users", null, "OTP sent for login");
+
+                        // send OTP to user's email if available
+                        if (!string.IsNullOrEmpty(email))
+                        {
+                            try
+                            {
+                                var otp = GenerateOtp();
+                                HttpContext.Session.SetString("otp", otp);
+                                HttpContext.Session.SetString("otp_expire", DateTime.UtcNow.AddMinutes(5).ToString("o"));
+
+                                SendOtpEmail(email, otp, username);
+                            }
+                            catch (Exception ex)
+                            {
+                                // ignore email failure but record it
+                                Console.WriteLine("OTP send failed: " + ex.Message);
+                            }
+                        }
+
+                        return RedirectToAction("VerifyOtp");
+                    }
+                }
+            }
+
+            // if we reach here, normal failed login handling (no credentials match)
+            if (!string.IsNullOrEmpty(username))
+            {
+                try
+                {
+                    using var con2 = DbHelper.GetConnection();
+                    con2.Open();
+                    using var cmd2 = new OleDbCommand("SELECT user_id FROM Users WHERE username = ?", con2);
+                    cmd2.Parameters.AddWithValue("?", username);
+                    var obj = cmd2.ExecuteScalar();
+                    if (obj != null && obj != DBNull.Value)
+                    {
+                        int resolved = Convert.ToInt32(obj);
+                        AuditService.Log(resolved, username, "LoginFailed", "Users", null, "Invalid credentials");
+                    }
+                    else
+                    {
+                        AuditService.Log((int?)null, username, "LoginFailed", "Users", null, "Invalid credentials");
+                    }
+                }
+                catch
+                {
+                    AuditService.Log(username, "LoginFailed", "Users", null, "Invalid credentials");
+                }
+            }
+
+            ViewBag.Error = "Invalid username or password";
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult VerifyOtp()
+        {
+            // show verify view; require pending_username exist
+            var pending = HttpContext.Session.GetString("pending_username");
+            if (string.IsNullOrEmpty(pending)) return RedirectToAction("Login");
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult VerifyOtp(string otp)
+        {
+            var pending = HttpContext.Session.GetString("pending_username");
+            var pendingRole = HttpContext.Session.GetString("pending_role");
+            if (string.IsNullOrEmpty(pending)) return RedirectToAction("Login");
+
+            var stored = HttpContext.Session.GetString("otp");
+            var expire = HttpContext.Session.GetString("otp_expire");
+
+            if (string.IsNullOrEmpty(stored) || string.IsNullOrEmpty(expire) || DateTime.TryParse(expire, out var exp) == false || DateTime.UtcNow > exp)
+            {
+                ViewBag.Error = "OTP expired. Please login again.";
+                // clear pending
+                HttpContext.Session.Remove("pending_username");
+                HttpContext.Session.Remove("pending_role");
+                HttpContext.Session.Remove("otp");
+                HttpContext.Session.Remove("otp_expire");
+                return View();
+            }
+
+            if (otp == stored)
+            {
+                // complete login
+                HttpContext.Session.SetString("username", pending);
+                HttpContext.Session.SetString("role", pendingRole ?? string.Empty);
+
+                // clear pending data
+                HttpContext.Session.Remove("pending_username");
+                HttpContext.Session.Remove("pending_role");
+                HttpContext.Session.Remove("otp");
+                HttpContext.Session.Remove("otp_expire");
+
+                // audit successful login
+                int? userId = null;
+                try
+                {
+                    using var con = DbHelper.GetConnection();
+                    con.Open();
+                    using var cmd = new OleDbCommand("SELECT user_id FROM Users WHERE username = ?", con);
+                    cmd.Parameters.AddWithValue("?", HttpContext.Session.GetString("username"));
+                    var obj = cmd.ExecuteScalar();
+                    if (obj != null && obj != DBNull.Value) userId = Convert.ToInt32(obj);
+                }
+                catch { }
+
+                AuditService.Log(userId, HttpContext.Session.GetString("username"), "Login", "Users", null, "Successful login (OTP)");
+
+                return RedirectToAction("Dashboard", "Admin");
+            }
+
+            ViewBag.Error = "Invalid OTP";
+            return View();
+        }
+
+        public IActionResult Logout()
+        {
+            var username = HttpContext.Session.GetString("username");
+            if (!string.IsNullOrEmpty(username))
+            {
+                try
+                {
+                    using var con = DbHelper.GetConnection();
+                    con.Open();
+                    using var cmd = new OleDbCommand("SELECT user_id FROM Users WHERE username = ?", con);
+                    cmd.Parameters.AddWithValue("?", username);
+                    var obj = cmd.ExecuteScalar();
+                    if (obj != null && obj != DBNull.Value)
+                        AuditService.Log(Convert.ToInt32(obj), username, "Logout", "Users", null, "User logged out");
+                    else
+                        AuditService.Log((int?)null, username, "Logout", "Users", null, "User logged out");
+                }
+                catch
+                {
+                    AuditService.Log(username, "Logout", "Users", null, "User logged out");
+                }
+            }
+
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
+        }
+
+        // Helper: generate simple 6-digit OTP
+        private string GenerateOtp()
+        {
+            var rnd = new Random();
+            return rnd.Next(100000, 999999).ToString();
+        }
+
+        // Helper: send OTP via SMTP, reads SMTP settings from configuration (appsettings.json)
+        private void SendOtpEmail(string toEmail, string otp, string username)
+        {
+            var smtp = _config.GetSection("Smtp");
+            var host = smtp.GetValue<string>("Host");
+            var port = smtp.GetValue<int?>("Port") ?? 587;
+            var user = smtp.GetValue<string>("User");
+            var pass = smtp.GetValue<string>("Pass");
+            var from = smtp.GetValue<string>("From") ?? user;
+
+            if (string.IsNullOrEmpty(host) || string.IsNullOrEmpty(user) || string.IsNullOrEmpty(pass))
+                throw new InvalidOperationException("SMTP not configured");
+
+            var msg = new MailMessage();
+            msg.From = new MailAddress(from, "Inventory System");
+            msg.To.Add(new MailAddress(toEmail));
+            msg.Subject = "Your login OTP";
+            msg.Body = $"Hello {username},\n\nYour one-time password: {otp}\nThis code expires in 5 minutes.\n\nIf you did not request this, ignore this email.";
+
+            using var client = new SmtpClient(host, port);
+            client.EnableSsl = true;
+            client.Credentials = new NetworkCredential(user, pass);
+            client.Send(msg);
+        }
+    }
+}

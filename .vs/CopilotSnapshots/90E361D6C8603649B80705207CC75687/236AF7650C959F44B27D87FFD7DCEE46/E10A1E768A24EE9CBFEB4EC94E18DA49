@@ -1,0 +1,26 @@
+﻿@model IEnumerable<dynamic>
+
+<h2>Sales By Date</h2>
+
+<form method="get">
+    <label>Start: <input type="date" name="start" value="@ViewBag.Start" /></label>
+    <label>End: <input type="date" name="end" value="@ViewBag.End" /></label>
+    <button type="submit">Filter</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>Transaction ID</th>
+        <th>Date</th>
+        <th>Total</th>
+    </tr>
+
+    @foreach (var t in Model)
+    {
+        <tr>
+            <td>@t.Id</td>
+            <td>@String.Format("{0:yyyy-MM-dd HH:mm}", t.Date)</td>
+            <td>@t.Total</td>
+        </tr>
+    }
+</table>

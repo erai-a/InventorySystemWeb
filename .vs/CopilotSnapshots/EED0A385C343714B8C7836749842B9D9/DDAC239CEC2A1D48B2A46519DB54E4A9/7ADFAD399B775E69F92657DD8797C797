@@ -1,0 +1,151 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@{
+    ViewBag.Title = "Reports";
+}
+
+<div class="page-inner mt-3">
+    <h3>Reports</h3>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <label class="form-label">Start</label>
+            <input id="startDate" class="form-control" type="date" value="@ViewBag.Start" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">End</label>
+            <input id="endDate" class="form-control" type="date" value="@ViewBag.End" />
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button id="refreshBtn" class="btn btn-primary">Refresh</button>
+            <button id="exportBtn" class="btn btn-outline-secondary ms-2">Export CSV</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="admin-card mb-3">
+                <div class="card-body p-3">
+                    <h5 class="card-title">Sales (by date)</h5>
+                    <canvas id="salesChart" height="120"></canvas>
+                </div>
+            </div>
+
+            <div class="admin-card mb-3">
+                <div class="card-body p-3">
+                    <h5 class="card-title">Top Products (by quantity)</h5>
+                    <canvas id="productsChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-card mb-3">
+                <div class="card-body p-3">
+                    <h6>Summary</h6>
+                    <div id="summaryPane">Loading...</div>
+                </div>
+            </div>
+            <div class="admin-card">
+                <div class="card-body p-3">
+                    <h6>Notes</h6>
+                    <p class="small text-muted">Reports use Transactions and Transaction_Details tables. If your schema differs the top-products section may be empty.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function () {
+            var salesChart = null;
+            var productsChart = null;
+
+            function fetchAndRender() {
+                var start = document.getElementById('startDate').value;
+                var end = document.getElementById('endDate').value;
+                $('#summaryPane').text('Loading...');
+                $.getJSON('/Admin/GetReportData', { start: start, end: end })
+                    .done(function (res) {
+                        if (!res || !res.ok) {
+                            $('#summaryPane').html('<div class="text-danger">Failed: ' + (res && res.message ? res.message : 'Unknown') + '</div>');
+                            return;
+                        }
+
+                        // Sales chart
+                        var labels = res.sales.labels || [];
+                        var totals = res.sales.totals || [];
+                        if (salesChart) salesChart.destroy();
+                        var ctx = document.getElementById('salesChart').getContext('2d');
+                        salesChart = new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    label: 'Sales',
+                                    data: totals,
+                                    borderColor: '#0d6efd',
+                                    backgroundColor: 'rgba(13,110,253,0.08)',
+                                    fill: true,
+                                    tension: 0.2
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                scales: { x: { display: true }, y: { beginAtZero: true } }
+                            }
+                        });
+
+                        // Top products chart
+                        var top = res.topProducts || [];
+                        var pLabels = top.map(function (t) { return t.name || ('#' + t.product_id); });
+                        var pData = top.map(function (t) { return t.qty || 0; });
+                        if (productsChart) productsChart.destroy();
+                        var pctx = document.getElementById('productsChart').getContext('2d');
+                        productsChart = new Chart(pctx, {
+                            type: 'bar',
+                            data: {
+                                labels: pLabels,
+                                datasets: [{ label: 'Quantity', data: pData, backgroundColor: '#198754' }]
+                            },
+                            options: { indexAxis: 'y', responsive: true, scales: { x: { beginAtZero: true } } }
+                        });
+
+                        // summary
+                        var totalSales = (totals || []).reduce(function (a, b) { return a + (parseFloat(b) || 0); }, 0);
+                        var itemsSold = (top || []).reduce(function (a, b) { return a + (parseInt(b.qty) || 0); }, 0);
+                        var html = '<p><strong>Total sales:</strong> ₱' + totalSales.toFixed(2) + '</p>';
+                        html += '<p><strong>Products sold (top list):</strong> ' + itemsSold + '</p>';
+                        $('#summaryPane').html(html);
+                    })
+                    .fail(function () { $('#summaryPane').html('<div class="text-danger">Request failed</div>'); });
+            }
+
+            $('#refreshBtn').on('click', function () { fetchAndRender(); });
+            $('#exportBtn').on('click', function () {
+                // export current sales table as CSV (labels + totals)
+                var start = document.getElementById('startDate').value;
+                var end = document.getElementById('endDate').value;
+                $.getJSON('/Admin/GetReportData', { start: start, end: end })
+                    .done(function (res) {
+                        if (!res || !res.ok) { alert('Export failed'); return; }
+                        var rows = [['date', 'sales']].concat((res.sales.labels || []).map(function (l, i) { return [l, res.sales.totals[i]]; }));
+                        var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+                        var blob = new Blob([csv], { type: 'text/csv' });
+                        var url = URL.createObjectURL(blob);
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'sales_' + start + '_to_' + end + '.csv';
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        URL.revokeObjectURL(url);
+                    });
+            });
+
+            // initial load
+            fetchAndRender();
+        })();
+    </script>
+}

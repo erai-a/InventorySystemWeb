@@ -1,0 +1,181 @@
+﻿@{ Layout = null; }
+@{
+    var path = Context?.Request?.Path.Value ?? string.Empty;
+    Func<string, string> IsActive = url => path.StartsWith(url, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+    var role = Context?.Session?.GetString("role") ?? string.Empty;
+    bool isAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+    bool isStaff = string.Equals(role, "Staff", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/admin.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body class="admin-body">
+    <header class="admin-header d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+            <button id="sidebarToggle" class="btn btn-dark btn-sm">&#9776;</button>
+            <a class="brand text-white ms-2 d-flex align-items-center" href="/Admin/Dashboard">
+                <img src="~/images/logo.png" alt="Logo" style="height:28px; width:auto; margin-right:8px;" />
+                <span class="text-white">Inventory System</span>
+            </a>
+        </div>
+        <div class="d-flex align-items-center gap-2 header-actions">
+            <form id="adminSearchForm" class="d-flex" onsubmit="return false;">
+                <input id="adminSearchInput" name="q" class="form-control form-control-sm admin-search" placeholder="Search content..." />
+            </form>
+
+            <button class="icon-btn" title="Notifications">🔔</button>
+            <button class="icon-btn" title="Settings">⚙️</button>
+
+            <!-- mobile logout icon -->
+            <a href="/Account/Logout" class="btn btn-outline-light btn-sm d-sm-none ms-1" title="Logout" aria-label="Logout">&#x23FB;</a>
+
+            <div class="profile-badge d-flex align-items-center">
+                <a href="/Account/Logout" class="btn btn-outline-light btn-sm admin-logout d-none d-sm-inline-block">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar"> 
+            <div class="sidebar-top d-flex flex-column mb-3">
+                <div class="d-flex align-items-center justify-content-start mb-2 gap-2">
+                    <a class="brand d-flex align-items-center text-white" href="/Admin/Dashboard">
+                        <img src="~/images/logo.png" alt="Logo" style="height:28px; width:auto; margin-right:8px;" />
+                        <span class="link-text">Inventory System</span>
+                    </a>
+                </div>
+
+                @* Optional smaller search inside the sidebar for larger screens; no duplicate IDs *@
+                <form class="d-flex d-none d-sm-flex" onsubmit="return false;">
+                    <input name="q" class="form-control form-control-sm admin-search" placeholder="Search content..." aria-label="Search content" />
+                </form>
+
+                <div class="mt-2 d-none d-sm-flex gap-2">
+                    @if (isStaff)
+                    {
+                        <a class="btn btn-sm btn-outline-light" href="/Admin/SalesByDate">Reports</a>
+                        <a class="btn btn-sm btn-outline-light" href="/Admin/Products">Products</a>
+                    }
+                </div>
+            </div>
+
+            <nav class="nav flex-column">
+                <a class="nav-link @IsActive("/Admin/Dashboard")" href="/Admin/Dashboard"><span class="me-2">&#x1F3E0;</span><span class="link-text">Dashboard</span></a>
+
+                @* Users management - admin only *@
+                @if (isAdmin)
+                {
+                    <a class="nav-link @IsActive("/Admin/Users")" href="/Admin/Users"><span class="me-2">&#x1F465;</span><span class="link-text">Users</span></a>
+                }
+
+                <a class="nav-link @IsActive("/Admin/Products")" href="/Admin/Products"><span class="me-2">&#x1F4E6;</span><span class="link-text">Products</span></a>
+
+                @* Categories & Suppliers - admin only *@
+                @if (isAdmin)
+                {
+                    <a class="nav-link @IsActive("/Admin/Categories")" href="/Admin/Categories"><span class="me-2">&#x1F4C2;</span><span class="link-text">Categories</span></a>
+                    <a class="nav-link @IsActive("/Admin/Suppliers")" href="/Admin/Suppliers"><span class="me-2">&#x1F69A;</span><span class="link-text">Suppliers</span></a>
+                }
+
+                @* Transactions - both Admin and Staff can create sales *@
+                <a class="nav-link @IsActive("/Admin/AddTransaction")" href="/Admin/AddTransaction"><span class="me-2">&#x1F4B3;</span><span class="link-text">Transactions</span></a>
+
+                <hr />
+
+                <a class="nav-link @IsActive("/Admin/ProductStock")" href="/Admin/ProductStock"><span class="me-2">&#x1F4CA;</span><span class="link-text">Product Stock</span></a>
+                <a class="nav-link @IsActive("/Admin/SalesByDate")" href="/Admin/SalesByDate"><span class="me-2">&#x1F4C4;</span><span class="link-text">Sales</span></a>
+
+                @* About Us (admin-only) *@
+                @if (isAdmin)
+                {
+                    <a class="nav-link @IsActive("/Admin/InventoryAdjustmentHistory")" href="/Admin/InventoryAdjustmentHistory"><span class="me-2">&#x2139;</span><span class="link-text">About Us</span></a>
+                }
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+            <div class="dashboard-grid">
+                <div class="dashboard-main">
+                    @RenderBody()
+                </div>
+                <aside class="side-widgets">
+                    <div class="widget-small">
+                        <h6>Quick Stats</h6>
+                        <div>Today Sales: <strong>$0.00</strong></div>
+                    </div>
+                    <div class="widget-small">
+                        <h6>Notifications</h6>
+                        <div class="text-muted small">No new notifications</div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="mobile-sidebar-overlay" id="mobileOverlay" onclick="document.body.classList.remove('sidebar-open');"></div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('sidebarToggle');
+            btn?.addEventListener('click', function () {
+                if (window.innerWidth <= 767) {
+                    document.body.classList.toggle('sidebar-open');
+                } else {
+                    document.body.classList.toggle('sidebar-collapsed');
+                }
+            });
+
+            // close overlay on escape
+            document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.body.classList.remove('sidebar-open'); });
+
+            // close sidebar when a nav link is clicked on mobile
+            try {
+                document.querySelectorAll('.admin-sidebar .nav-link').forEach(function (a) {
+                    a.addEventListener('click', function () {
+                        if (window.innerWidth <= 767) document.body.classList.remove('sidebar-open');
+                    });
+                });
+            } catch (e) { }
+
+            // highlight active nav item based on current path (for clients without server-side active markup)
+            try {
+                var path = window.location.pathname.toLowerCase();
+                document.querySelectorAll('.admin-sidebar .nav-link').forEach(function (a) {
+                    var href = a.getAttribute('href') || '';
+                    if (href && path.indexOf(href.toLowerCase()) === 0) {
+                        a.classList.add('active');
+                    }
+                });
+            } catch (e) { }
+
+            // admin search behavior: simple heuristic to search products or users
+            var form = document.getElementById('adminSearchForm');
+            var input = document.getElementById('adminSearchInput');
+            var btnSearch = document.getElementById('adminSearchBtn');
+            function performSearch() {
+                var q = (input.value || '').trim();
+                if (!q) return;
+                if (/\d/.test(q)) {
+                    window.location.href = '/Admin/Products?q=' + encodeURIComponent(q);
+                } else {
+                    window.location.href = '/Admin/Products?q=' + encodeURIComponent(q);
+                }
+            }
+            btnSearch?.addEventListener('click', function (e) { e.preventDefault(); performSearch(); });
+            input?.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); performSearch(); } });
+        })();
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

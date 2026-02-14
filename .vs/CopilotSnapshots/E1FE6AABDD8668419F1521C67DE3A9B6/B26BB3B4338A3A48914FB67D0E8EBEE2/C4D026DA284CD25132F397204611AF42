@@ -1,0 +1,67 @@
+﻿@{
+    var path = Context?.Request?.Path.Value ?? string.Empty;
+    Func<string, string> IsActive = url => path.StartsWith(url, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+    var role = Context?.Session?.GetString("role") ?? string.Empty;
+    bool isAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+    bool isStaff = string.Equals(role, "Staff", StringComparison.OrdinalIgnoreCase);
+}
+
+<aside class="sidebar-top d-flex flex-column mb-3">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <div class="d-flex align-items-center gap-2">
+            <button id="sidebarToggle" class="btn btn-dark btn-sm">&#9776;</button>
+            <a class="brand d-flex align-items-center text-white" href="/Admin/Dashboard">
+                <img src="~/images/logo.png" alt="Logo" style="height:28px; width:auto; margin-right:8px;" />
+                <span class="link-text">Inventory System</span>
+            </a>
+        </div>
+        <a href="/Account/Logout" class="btn btn-outline-light btn-sm d-sm-none ms-1" title="Logout" aria-label="Logout">&#x23FB;</a>
+    </div>
+
+    <form id="adminSearchForm" class="d-flex" onsubmit="return false;">
+        <input id="adminSearchInput" name="q" class="form-control form-control-sm admin-search" placeholder="Search content..." />
+        <button id="adminSearchBtn" class="btn btn-sm btn-light ms-2">Search</button>
+    </form>
+
+    <div class="mt-2 d-none d-sm-flex gap-2">
+        @if (isStaff)
+        {
+            <a class="btn btn-sm btn-outline-light" href="/Admin/SalesByDate">Reports</a>
+            <a class="btn btn-sm btn-outline-light" href="/Admin/Products">Products</a>
+        }
+        <a href="/Account/Logout" class="btn btn-outline-light btn-sm admin-logout">Logout</a>
+    </div>
+</aside>
+
+<nav class="nav flex-column">
+    <a class="nav-link @IsActive("/Admin/Dashboard")" href="/Admin/Dashboard"><span class="me-2">&#x1F3E0;</span><span class="link-text">Dashboard</span></a>
+
+    @* Users management - admin only *@
+    @if (isAdmin)
+    {
+        <a class="nav-link @IsActive("/Admin/Users")" href="/Admin/Users"><span class="me-2">&#x1F465;</span><span class="link-text">Users</span></a>
+    }
+
+    <a class="nav-link @IsActive("/Admin/Products")" href="/Admin/Products"><span class="me-2">&#x1F4E6;</span><span class="link-text">Products</span></a>
+
+    @* Categories & Suppliers - admin only *@
+    @if (isAdmin)
+    {
+        <a class="nav-link @IsActive("/Admin/Categories")" href="/Admin/Categories"><span class="me-2">&#x1F4C2;</span><span class="link-text">Categories</span></a>
+        <a class="nav-link @IsActive("/Admin/Suppliers")" href="/Admin/Suppliers"><span class="me-2">&#x1F69A;</span><span class="link-text">Suppliers</span></a>
+    }
+
+    @* Transactions - both Admin and Staff can create sales *@
+    <a class="nav-link @IsActive("/Admin/AddTransaction")" href="/Admin/AddTransaction"><span class="me-2">&#x1F4B3;</span><span class="link-text">Transactions</span></a>
+
+    <hr />
+
+    <a class="nav-link @IsActive("/Admin/ProductStock")" href="/Admin/ProductStock"><span class="me-2">&#x1F4CA;</span><span class="link-text">Product Stock</span></a>
+    <a class="nav-link @IsActive("/Admin/SalesByDate")" href="/Admin/SalesByDate"><span class="me-2">&#x1F4C4;</span><span class="link-text">Sales</span></a>
+
+    @* About Us (admin-only) *@
+    @if (isAdmin)
+    {
+        <a class="nav-link @IsActive("/Admin/InventoryAdjustmentHistory")" href="/Admin/InventoryAdjustmentHistory"><span class="me-2">&#x2139;</span><span class="link-text">About Us</span></a>
+    }
+</nav>

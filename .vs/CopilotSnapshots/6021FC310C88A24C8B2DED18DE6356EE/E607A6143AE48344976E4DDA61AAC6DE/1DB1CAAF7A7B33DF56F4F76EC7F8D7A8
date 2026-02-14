@@ -1,0 +1,38 @@
+﻿<h2>Admin Dashboard</h2>
+
+<p>Welcome, <strong>@ViewBag.Username</strong></p>
+
+<hr />
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 200px; text-align: center;">
+        <a href="/Admin/Users" style="text-decoration: none; color: inherit;">
+            <h3>👤 Manage Users</h3>
+            <p>View, add, edit, or delete users.</p>
+        </a>
+    </div>
+    <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 200px; text-align: center;">
+        <a href="/Admin/Products" style="text-decoration: none; color: inherit;">
+            <h3>📦 Manage Products</h3>
+            <p>View, add, edit, or delete products.</p>
+        </a>
+    </div>
+    <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 200px; text-align: center;">
+        <a href="/Admin/Categories" style="text-decoration: none; color: inherit;">
+            <h3>🗂 Manage Categories</h3>
+            <p>Organize products into categories.</p>
+        </a>
+    </div>
+    <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 200px; text-align: center;">
+        <a href="/Admin/Suppliers" style="text-decoration: none; color: inherit;">
+            <h3>🚚 Manage Suppliers</h3>
+            <p>View, add, edit, or delete suppliers.</p>
+        </a>
+    </div>
+    <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 200px; text-align: center;">
+        <a href="/Admin/AddTransaction" style="text-decoration: none; color: inherit;">
+            <h3>💳 Transactions</h3>
+            <p>Create and manage sales transactions.</p>
+        </a>
+    </div>
+</div>

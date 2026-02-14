@@ -1,0 +1,28 @@
+﻿@model dynamic
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@await Html.PartialAsync("_AdminNav")
+
+<h2>Edit User</h2>
+
+<form method="post">
+    <input type="hidden" name="id" value="@Model.id" />
+
+    <div class="mb-3">
+        <label class="form-label">Full Name:</label>
+        <input name="fullname" value="@Model.name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Username:</label>
+        <input name="username" value="@Model.username" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Password:</label>
+        <input name="password" placeholder="Leave blank to keep current" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Role:</label>
+        @Html.DropDownList("role", (IEnumerable<SelectListItem>)ViewBag.RoleList, new { @class = "form-select" })
+    </div>
+    <button type="submit" class="btn btn-primary">Update User</button>
+</form>

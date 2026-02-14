@@ -1,0 +1,16 @@
+﻿<h2>Low Stock Alerts</h2>
+
+<table border="1">
+    <tr>
+        <th>Product</th>
+        <th>Stock</th>
+    </tr>
+
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.name</td>
+            <td>@p.stock</td>
+        </tr>
+    }
+</table>

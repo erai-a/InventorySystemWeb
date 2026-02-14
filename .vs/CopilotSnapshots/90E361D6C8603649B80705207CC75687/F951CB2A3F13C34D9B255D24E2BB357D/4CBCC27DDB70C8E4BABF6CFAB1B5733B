@@ -1,0 +1,26 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+
+<h2>Edit Supplier</h2>
+
+<form method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Name:</label>
+        <input name="name" value="@Model.Name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Contact Person:</label>
+        <input name="contact" value="@Model.Contact" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Phone:</label>
+        <input name="phone" value="@Model.Phone" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email:</label>
+        <input name="email" value="@Model.Email" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>

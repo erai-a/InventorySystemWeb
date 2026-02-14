@@ -1,0 +1,62 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using System.Data.OleDb;
+using InventorySystemWeb.Data;
+
+namespace InventorySystemWeb.Controllers
+{
+    public class AccountController : Controller
+    {
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Login(string username, string password)
+        {
+            using (var con = DbHelper.GetConnection())
+            {
+                con.Open();
+                string sql = "SELECT role FROM Users WHERE username=? AND password=?";
+                var cmd = new OleDbCommand(sql, con);
+                cmd.Parameters.AddWithValue("?", username);
+                cmd.Parameters.AddWithValue("?", password);
+
+                var role = cmd.ExecuteScalar()?.ToString();
+
+                if (!string.IsNullOrEmpty(role))
+                {
+                    HttpContext.Session.SetString("username", username);
+                    HttpContext.Session.SetString("role", role);
+
+                    // audit
+                    AuditService.Log(username, "Login", "Users", null, "Successful login");
+
+                    // ✅ redirect to Admin dashboard
+                    return RedirectToAction("Dashboard", "Admin");
+                }
+            }
+
+            // audit failed login (do not expose password)
+            if (!string.IsNullOrEmpty(username))
+            {
+                AuditService.Log(username, "LoginFailed", "Users", null, "Invalid credentials");
+            }
+
+            ViewBag.Error = "Invalid username or password";
+            return View();
+        }
+
+        public IActionResult Logout()
+        {
+            var username = HttpContext.Session.GetString("username");
+            if (!string.IsNullOrEmpty(username))
+            {
+                AuditService.Log(username, "Logout", "Users", null, "User logged out");
+            }
+
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
+        }
+    }
+}

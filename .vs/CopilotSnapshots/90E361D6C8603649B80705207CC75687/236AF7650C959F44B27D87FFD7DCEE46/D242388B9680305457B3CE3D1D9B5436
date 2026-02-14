@@ -1,0 +1,16 @@
+﻿<h2>Edit Supplier</h2>
+
+<form method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    Name:<br />
+    <input name="name" value="@Model.Name" required /><br />
+    Contact Person:<br />
+    <input name="contact" value="@Model.Contact" /><br />
+    Phone:<br />
+    <input name="phone" value="@Model.Phone" /><br />
+    Email:<br />
+    <input name="email" value="@Model.Email" /><br /><br />
+
+    <button type="submit">Update</button>
+</form>

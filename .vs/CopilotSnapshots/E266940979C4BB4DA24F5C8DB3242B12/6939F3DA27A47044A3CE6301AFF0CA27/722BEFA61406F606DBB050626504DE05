@@ -1,0 +1,245 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@model IEnumerable<InventorySystemWeb.Models.AuditLogViewModel>
+
+@{
+    var role = Context?.Session?.GetString("role") ?? string.Empty;
+    bool isAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+    var username = Context?.Session?.GetString("username") ?? ViewBag.Username ?? "Staff";
+
+    // safe numeric values
+    int totalProducts = ViewBag.TotalProducts ?? 0;
+    int lowStock = ViewBag.LowStockCount ?? 0;
+    int salesCount30 = ViewBag.SalesCount30 ?? 0;
+    decimal salesTotal30 = ViewBag.SalesTotal30 ?? 0m;
+}
+
+@if (isAdmin)
+{
+    <h2>Admin Dashboard</h2>
+
+    <p>Welcome, <strong>@ViewBag.Username</strong></p>
+
+    <hr />
+
+    <!-- Charts area -->
+    <div class="row" style="gap:20px; margin-bottom:20px;">
+        <div class="col" style="flex:1 1 320px; background:#fff; padding:16px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+            <h5>Stock composition</h5>
+            <canvas id="stockChart" width="400" height="260"></canvas>
+        </div>
+
+        <div class="col" style="flex:2 1 480px; background:#fff; padding:16px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+            <h5>Sales (last 30 days)</h5>
+            <canvas id="salesChart" width="800" height="260"></canvas>
+            <div style="margin-top:8px; color:#666; font-size:13px;">Count: <strong>@salesCount30</strong> — Total: <strong>@String.Format("{0:C}", salesTotal30)</strong></div>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:20px; margin-bottom:20px; flex-wrap:wrap;">
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/Users" style="text-decoration: none; color: inherit;">
+                <h3>👤 Manage Users</h3>
+                <p>View, add, edit, or delete users.</p>
+            </a>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/Products" style="text-decoration: none; color: inherit;">
+                <h3>📦 Manage Products</h3>
+                <p>View, add, edit, or delete products.</p>
+            </a>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/Categories" style="text-decoration: none; color: inherit;">
+                <h3>🗂 Manage Categories</h3>
+                <p>Organize products into categories.</p>
+            </a>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/Suppliers" style="text-decoration: none; color: inherit;">
+                <h3>🚚 Manage Suppliers</h3>
+                <p>View, add, edit, or delete suppliers.</p>
+            </a>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 220px; text-align: center;">
+            <a href="/Admin/AddTransaction" style="text-decoration: none; color: inherit;">
+                <h3>💳 Transactions</h3>
+                <p>Create and manage sales transactions.</p>
+            </a>
+        </div>
+    </div>
+
+    <h3>Recent activity</h3>
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped" style="width:100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background:#f5f5f5; text-align:left;">
+                    <th style="padding:6px; border:1px solid #ddd;">Time</th>
+                    <th style="padding:6px; border:1px solid #ddd;">User</th>
+                    <th style="padding:6px; border:1px; border:1px solid #ddd;">Action</th>
+                    <th style="padding:6px; border:1px solid #ddd;">Entity</th>
+                    <th style="padding:6px; border:1px solid #ddd;">Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var l in Model)
+                {
+                    <tr>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.CreatedAt.ToString("g")</td>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.Username</td>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.Action</td>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.Entity @((l.EntityId.HasValue) ? ("#" + l.EntityId.Value.ToString()) : "")</td>
+                        <td style="padding:6px; border:1px solid #ddd;">@l.Details</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No recent activity.</p>
+    }
+}
+else
+{
+    <h2>Staff Dashboard</h2>
+    <p>Welcome, <strong>@username</strong></p>
+
+    <div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap; align-items:flex-start;">
+        <div style="flex:1 1 320px; background:#fff; padding:16px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+            <h5>Stock composition</h5>
+            <canvas id="stockChartStaff" width="400" height="260"></canvas>
+        </div>
+
+        <div style="flex:1 1 420px; background:#fff; padding:16px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+            <h5>Your activity (recent)</h5>
+            @{ 
+                var items = (Model ?? Enumerable.Empty<InventorySystemWeb.Models.AuditLogViewModel>())
+                            .Where(x => string.Equals(x.Username, username, StringComparison.OrdinalIgnoreCase))
+                            .OrderByDescending(x => x.CreatedAt)
+                            .Take(30)
+                            .ToList();
+
+                var activityGroups = items.GroupBy(x => x.Action).Select(g => new { Action = g.Key, Count = g.Count() }).ToList();
+                var activityLabels = activityGroups.Select(a => a.Action).ToList();
+                var activityCounts = activityGroups.Select(a => a.Count).ToList();
+            }
+            <canvas id="activityChart" width="400" height="260"></canvas>
+        </div>
+    </div>
+
+    <h4>Your recent activity</h4>
+    @{ 
+        var itemsList = (Model ?? Enumerable.Empty<InventorySystemWeb.Models.AuditLogViewModel>())
+                    .Where(x => string.Equals(x.Username, username, StringComparison.OrdinalIgnoreCase))
+                    .OrderByDescending(x => x.CreatedAt)
+                    .Take(8)
+                    .ToList();
+    }
+    @if (itemsList.Any())
+    {
+        <table class="table table-sm">
+            <thead>
+                <tr><th>Time</th><th>Action</th><th>Entity</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var it in itemsList)
+                {
+                    <tr>
+                        <td>@it.CreatedAt.ToString("g")</td>
+                        <td>@it.Action</td>
+                        <td>@it.Entity @((it.EntityId.HasValue)?("#"+it.EntityId.Value):"")</td>
+                        <td>@it.Details</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No recent activity for your account.</p>
+    }
+}
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    (function () {
+        try {
+            // Admin stock chart
+            var totalProducts = @totalProducts;
+            var lowStock = @lowStock;
+            var inStock = Math.max(0, totalProducts - lowStock);
+
+            var ctxStock = document.getElementById('stockChart');
+            if (ctxStock) {
+                new Chart(ctxStock.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Low stock', 'In stock'],
+                        datasets: [{
+                            data: [lowStock, inStock],
+                            backgroundColor: ['#ff6384', '#36a2eb']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+
+            // Admin sales chart (bar for count, line for total)
+            var salesCount30 = @salesCount30;
+            var salesTotal30 = @salesTotal30;
+            var ctxSales = document.getElementById('salesChart');
+            if (ctxSales) {
+                new Chart(ctxSales.getContext('2d'), {
+                    data: {
+                        labels: ['Last 30 days'],
+                        datasets: [
+                            { type: 'bar', label: 'Sales count', data: [salesCount30], backgroundColor: '#4bc0c0' },
+                            { type: 'line', label: 'Sales total', data: [parseFloat(salesTotal30.toString())], borderColor: '#ff9f40', fill: false, yAxisID: 'y1' }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, position: 'left' },
+                            y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false } }
+                        },
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+
+            // Staff stock chart
+            var ctxStockStaff = document.getElementById('stockChartStaff');
+            if (ctxStockStaff) {
+                new Chart(ctxStockStaff.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Low stock', 'In stock'],
+                        datasets: [{ data: [lowStock, inStock], backgroundColor: ['#ff6384', '#36a2eb'] }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+                });
+            }
+
+            // Staff activity chart
+            var activityLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(activityLabels ?? new List<string>()));
+            var activityCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(activityCounts ?? new List<int>()));
+            var ctxActivity = document.getElementById('activityChart');
+            if (ctxActivity) {
+                new Chart(ctxActivity.getContext('2d'), {
+                    type: 'bar',
+                    data: { labels: activityLabels, datasets: [{ label: 'Actions', data: activityCounts, backgroundColor: '#7c4dff' }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+                });
+            }
+        }
+        catch (e) { console && console.error(e); }
+    })();
+</script>

@@ -1,0 +1,26 @@
+﻿@model List<dynamic>
+
+<h2>User Management</h2>
+
+<a href="/Admin/AddUser">Add New User</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.name</td>
+            <td>@u.username</td>
+            <td>@u.role</td>
+            <td>
+                <a href="/Admin/EditUser/@u.id">Edit</a> |
+                <a href="/Admin/DeleteUser/@u.id" onclick="return confirm('Delete this user?')">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

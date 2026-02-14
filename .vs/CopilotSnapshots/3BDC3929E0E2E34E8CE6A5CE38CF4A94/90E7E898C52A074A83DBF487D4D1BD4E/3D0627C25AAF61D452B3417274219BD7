@@ -1,0 +1,93 @@
+﻿-- Access SQL DDL for InventorySystem
+
+-- NOTE:
+-- Some Access-specific UI properties (Input Mask, column-formatting, and some relationship enforcement) are often set via the Access GUI.
+-- This script attempts to create tables with sensible defaults and CHECK constraints where supported by the provider.
+
+-- Categories
+CREATE TABLE Categories (
+    category_id AUTOINCREMENT PRIMARY KEY,
+    category_name VARCHAR(255) NOT NULL,
+    description VARCHAR(255)
+);
+
+-- Suppliers
+CREATE TABLE Suppliers (
+    supplier_id AUTOINCREMENT PRIMARY KEY,
+    supplier_name VARCHAR(255) NOT NULL,
+    contact_person VARCHAR(255),
+    phone VARCHAR(50), -- Input Mask should be applied in Access UI: example mask: (999) 000-0000
+    email VARCHAR(255)
+);
+
+-- Users
+CREATE TABLE Users (
+    user_id AUTOINCREMENT PRIMARY KEY,
+    full_name VARCHAR(255) NOT NULL,
+    username VARCHAR(100) NOT NULL,
+    [password] VARCHAR(255) NOT NULL,
+    [role] VARCHAR(50) NOT NULL CONSTRAINT role_check CHECK ([role] IN ('Admin','Staff')),
+    created_at DATETIME DEFAULT Now()
+);
+
+-- Products
+CREATE TABLE Products (
+    product_id AUTOINCREMENT PRIMARY KEY,
+    product_name VARCHAR(255) NOT NULL,
+    category_id LONG,
+    supplier_id LONG,
+    price CURRENCY,
+    stock_qty LONG DEFAULT 0 CONSTRAINT stock_check CHECK (stock_qty >= 0),
+    reorder_level LONG DEFAULT 0,
+    date_added DATETIME DEFAULT Now()
+);
+
+-- Transactions
+CREATE TABLE Transactions (
+    transaction_id AUTOINCREMENT PRIMARY KEY,
+    transaction_date DATETIME DEFAULT Now(),
+    user_id LONG,
+    total_amount CURRENCY
+);
+
+-- Transaction_Details
+CREATE TABLE Transaction_Details (
+    detail_id AUTOINCREMENT PRIMARY KEY,
+    transaction_id LONG,
+    product_id LONG,
+    quantity LONG,
+    unit_price CURRENCY,
+    subtotal CURRENCY
+);
+
+-- Inventory_Adjustments
+CREATE TABLE Inventory_Adjustments (
+    adjustment_id AUTOINCREMENT PRIMARY KEY,
+    product_id LONG,
+    adjustment_qty LONG,
+    reason VARCHAR(255),
+    adjustment_date DATETIME DEFAULT Now()
+);
+
+-- Audit_Trail (fallback schema used by the application)
+-- The application expects an Audit_Trail with columns similar to: audit_id, user_id, action, details, action_date
+CREATE TABLE Audit_Trail (
+    audit_id AUTOINCREMENT PRIMARY KEY,
+    user_id LONG,
+    username VARCHAR(255),
+    action VARCHAR(255),
+    details MEMO,
+    entity VARCHAR(255),
+    entity_id LONG,
+    action_date DATETIME DEFAULT Now()
+);
+
+-- Notes on referential integrity:
+-- Adding explicit FOREIGN KEY constraints in Access via SQL may be limited depending on provider/ACE version.
+-- It's recommended to open the database in MS Access and use the Relationships window to add FK constraints and enforce cascade rules where desired.
+
+-- Index recommendations (create in Access UI or with CREATE INDEX if supported):
+-- CREATE INDEX idx_products_category ON Products(category_id);
+-- CREATE INDEX idx_products_supplier ON Products(supplier_id);
+-- CREATE INDEX idx_transactions_date ON Transactions(transaction_date);
+-- CREATE INDEX idx_audit_user ON Audit_Trail(user_id);

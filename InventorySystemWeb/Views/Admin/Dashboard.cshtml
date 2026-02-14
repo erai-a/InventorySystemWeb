@@ -1,0 +1,266 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@model IEnumerable<InventorySystemWeb.Models.AuditLogViewModel>
+
+@{
+    var role = Context?.Session?.GetString("role") ?? string.Empty;
+    bool isAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+    var username = Context?.Session?.GetString("username") ?? ViewBag.Username ?? "Staff";
+
+    // safe numeric values
+    int totalProducts = ViewBag.TotalProducts ?? 0;
+    int lowStock = ViewBag.LowStockCount ?? 0;
+    int salesCount30 = ViewBag.SalesCount30 ?? 0;
+    decimal salesTotal30 = ViewBag.SalesTotal30 ?? 0m;
+
+    var staffItemsAll = (Model ?? Enumerable.Empty<InventorySystemWeb.Models.AuditLogViewModel>())
+                        .Where(x => string.Equals(x.Username, username, StringComparison.OrdinalIgnoreCase))
+                        .OrderByDescending(x => x.CreatedAt)
+                        .Take(30)
+                        .ToList();
+
+    var activityGroups = staffItemsAll.GroupBy(x => x.Action)
+                        .Select(g => new { Action = g.Key ?? string.Empty, Count = g.Count() })
+                        .ToList();
+
+    var activityLabels = activityGroups.Select(a => a.Action).ToList();
+    var activityCounts = activityGroups.Select(a => a.Count).ToList();
+
+    var itemsListForRecent = staffItemsAll.Take(8).ToList();
+}
+
+    @if (isAdmin)
+    {
+        <div style="margin-bottom: 32px;">
+            <h2 style="margin-bottom: 8px;">Admin Dashboard</h2>
+            <p style="font-size: 16px; color: #6b7280;">Welcome back, <strong style="color: #111827;">@ViewBag.Username</strong></p>
+        </div>
+
+        <div class="action-cards-row single-row-desktop" style="margin-bottom:32px;">
+            <a href="/Admin/Users" class="admin-card" style="text-decoration: none; color: inherit; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; transition: all 0.3s ease;">
+                <div style="font-size: 40px; margin-bottom: 12px;">👤</div>
+                <h4 style="margin-bottom: 8px;">Manage Users</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">View, add, edit users</p>
+            </a>
+
+            <a href="/Admin/Products" class="admin-card" style="text-decoration: none; color: inherit; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; transition: all 0.3s ease;">
+                <div style="font-size: 40px; margin-bottom: 12px;">📦</div>
+                <h4 style="margin-bottom: 8px;">Manage Products</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">View, add, edit products</p>
+            </a>
+
+            <a href="/Admin/Categories" class="admin-card" style="text-decoration: none; color: inherit; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; transition: all 0.3s ease;">
+                <div style="font-size: 40px; margin-bottom: 12px;">🗂</div>
+                <h4 style="margin-bottom: 8px;">Manage Categories</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">Organize products</p>
+            </a>
+
+            <a href="/Admin/Suppliers" class="admin-card" style="text-decoration: none; color: inherit; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; transition: all 0.3s ease;">
+                <div style="font-size: 40px; margin-bottom: 12px;">🚚</div>
+                <h4 style="margin-bottom: 8px;">Manage Suppliers</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">View suppliers</p>
+            </a>
+
+            <a href="/Admin/AddTransaction" class="admin-card" style="text-decoration: none; color: inherit; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; transition: all 0.3s ease;">
+                <div style="font-size: 40px; margin-bottom: 12px;">💳</div>
+                <h4 style="margin-bottom: 8px;">Transactions</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">Create transactions</p>
+            </a>
+        </div>
+
+        <div class="side-by-side" style="margin-bottom:32px;">
+            <div class="left">
+                <div class="admin-card">
+                    <h5 style="margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 13px;">Stock Composition</h5>
+                    <div class="chart-wrapper chart-wrapper--small"><canvas id="stockChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="admin-card">
+                    <h5 style="margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 13px;">Sales (Last 30 Days)</h5>
+                    <div class="chart-wrapper chart-wrapper--wide" style="margin-bottom: 12px;"><canvas id="salesChart"></canvas></div>
+                    <div style="color: #6b7280; font-size: 13px; display: flex; gap: 16px;">
+                        <span>Count: <strong style="color: #111827;">@salesCount30</strong></span>
+                        <span>Total: <strong style="color: #111827;">@String.Format("{0:C}", salesTotal30)</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 20px;">Recent Activity</h3>
+        @if (Model != null && Model.Any())
+        {
+            <div class="admin-card" style="padding: 0; overflow: hidden;">
+                <div class="table-responsive">
+                    <div class="admin-card table-wrapper" style="padding:0;">
+                        <table style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Entity</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var l in Model)
+                                {
+                                    <tr>
+                                        <td>@l.CreatedAt.ToString("g")</td>
+                                        <td>@l.Username</td>
+                                        <td>@l.Action</td>
+                                        <td>@l.Entity @((l.EntityId.HasValue) ? ("#" + l.EntityId.Value.ToString()) : "")</td>
+                                        <td>@l.Details</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="admin-card">
+                <p style="text-align: center; color: #6b7280; margin: 0;">No recent activity</p>
+            </div>
+        }
+    }
+    else
+    {
+        <div style="margin-bottom: 32px;">
+            <h2 style="margin-bottom: 8px;">Staff Dashboard</h2>
+            <p style="font-size: 16px; color: #6b7280;">Welcome back, <strong style="color: #111827;">@username</strong></p>
+        </div>
+
+            <div class="action-cards-row single-row-desktop staff-cards" style="margin-bottom:32px;">
+            <a href="/Admin/Products" class="admin-card" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 12px;">📦</div>
+                <h4 style="margin-bottom: 4px;">Products</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">Browse products</p>
+            </a>
+            <a href="/Admin/AddTransaction" class="admin-card" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 12px;">💳</div>
+                <h4 style="margin-bottom: 4px;">New Sale</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">Create transaction</p>
+            </a>
+            <a href="/Admin/ProductStock" class="admin-card" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 12px;">📊</div>
+                <h4 style="margin-bottom: 4px;">Stock Levels</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">Check inventory</p>
+            </a>
+            <a href="/Admin/SalesByDate" class="admin-card" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 12px;">📈</div>
+                <h4 style="margin-bottom: 4px;">Sales Report</h4>
+                <p style="margin-bottom: 0; font-size: 13px; color: #6b7280;">View analytics</p>
+            </a>
+        </div>
+
+        <div class="side-by-side" style="margin-bottom:32px;">
+            <div class="left">
+                <div class="admin-card">
+                    <h5 style="margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 13px;">Stock Composition</h5>
+                    <div class="chart-wrapper chart-wrapper--small"><canvas id="stockChartStaff"></canvas></div>
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="admin-card">
+                    <h5 style="margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 13px;">Your Recent Activity</h5>
+                    <div class="chart-wrapper chart-wrapper--small"><canvas id="activityChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 20px;">Your Recent Activity</h3>
+        @if (itemsListForRecent.Any())
+        {
+            <div class="admin-card" style="padding: 0; overflow: hidden;">
+                <div class="table-responsive">
+                    <div class="admin-card table-wrapper" style="padding:0;">
+                        <table style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                    <th>Entity</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var it in itemsListForRecent)
+                                {
+                                    <tr>
+                                        <td>@it.CreatedAt.ToString("g")</td>
+                                        <td>@it.Action</td>
+                                        <td>@it.Entity @((it.EntityId.HasValue)?("#"+it.EntityId.Value):"")</td>
+                                        <td>@it.Details</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="admin-card">
+                <p style="text-align: center; color: #6b7280; margin: 0;">No recent activity for your account</p>
+            </div>
+        }
+    }
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function () {
+            try {
+                var totalProducts = @totalProducts;
+                var lowStock = @lowStock;
+                var inStock = Math.max(0, totalProducts - lowStock);
+
+                var ctxStock = document.getElementById('stockChart');
+                if (ctxStock) {
+                    new Chart(ctxStock.getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Low stock', 'In stock'],
+                            datasets: [{ data: [lowStock, inStock], backgroundColor: ['#ff6384', '#36a2eb'] }]
+                        },
+                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+                    });
+                }
+
+                var salesCount30 = @salesCount30;
+                var salesTotal30 = @salesTotal30;
+                var ctxSales = document.getElementById('salesChart');
+                if (ctxSales) {
+                    new Chart(ctxSales.getContext('2d'), {
+                        data: {
+                            labels: ['Last 30 days'],
+                            datasets: [
+                                { type: 'bar', label: 'Sales count', data: [salesCount30], backgroundColor: '#4bc0c0' },
+                                { type: 'line', label: 'Sales total', data: [parseFloat(salesTotal30.toString())], borderColor: '#ff9f40', fill: false, yAxisID: 'y1' }
+                            ]
+                        },
+                        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, position: 'left' }, y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false } } }, plugins: { legend: { position: 'bottom' } } }
+                    });
+                }
+
+                var ctxStockStaff = document.getElementById('stockChartStaff');
+                if (ctxStockStaff) {
+                    new Chart(ctxStockStaff.getContext('2d'), { type: 'doughnut', data: { labels: ['Low stock', 'In stock'], datasets: [{ data: [lowStock, inStock], backgroundColor: ['#ff6384', '#36a2eb'] }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
+                }
+
+                var activityLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(activityLabels ?? new List<string>()));
+                var activityCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(activityCounts ?? new List<int>()));
+                var ctxActivity = document.getElementById('activityChart');
+                if (ctxActivity) {
+                    new Chart(ctxActivity.getContext('2d'), { type: 'bar', data: { labels: activityLabels, datasets: [{ label: 'Actions', data: activityCounts, backgroundColor: '#7c4dff' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
+                }
+            }
+            catch (e) { console && console.error(e); }
+        })();
+    </script>

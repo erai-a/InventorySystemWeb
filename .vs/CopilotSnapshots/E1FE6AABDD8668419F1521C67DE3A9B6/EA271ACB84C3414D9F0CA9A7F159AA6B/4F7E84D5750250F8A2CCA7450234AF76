@@ -1,0 +1,82 @@
+﻿@{ Layout = null; }
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/admin.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body class="admin-body">
+    <header class="admin-header d-flex align-items-center justify-content-between">
+        <div></div>
+        <div></div>
+    </header>
+
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar"> 
+            @await Html.PartialAsync("_AdminNav")
+        </aside>
+
+        <main class="admin-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <div class="mobile-sidebar-overlay" id="mobileOverlay" onclick="document.body.classList.remove('sidebar-open');"></div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('sidebarToggle');
+            btn?.addEventListener('click', function () {
+                // toggle collapsed on wide screens, sidebar-open on narrow screens
+                if (window.innerWidth <= 767) {
+                    document.body.classList.toggle('sidebar-open');
+                } else {
+                    document.body.classList.toggle('sidebar-collapsed');
+                }
+            });
+
+            // close overlay on escape
+            document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.body.classList.remove('sidebar-open'); });
+
+            // highlight active nav item based on current path (for clients without server-side active markup)
+            try {
+                var path = window.location.pathname.toLowerCase();
+                document.querySelectorAll('.admin-sidebar .nav-link').forEach(function (a) {
+                    var href = a.getAttribute('href') || '';
+                    if (href && path.indexOf(href.toLowerCase()) === 0) {
+                        a.classList.add('active');
+                    }
+                });
+            } catch (e) { }
+
+            // admin search behavior: simple heuristic to search products or users
+            var form = document.getElementById('adminSearchForm');
+            var input = document.getElementById('adminSearchInput');
+            var btnSearch = document.getElementById('adminSearchBtn');
+            function performSearch() {
+                var q = (input.value || '').trim();
+                if (!q) return;
+                // if query contains digits likely product id or SKU -> go to Products search
+                if (/\d/.test(q)) {
+                    window.location.href = '/Admin/Products?q=' + encodeURIComponent(q);
+                } else {
+                    // otherwise search users and products by name
+                    // prioritize Products search route
+                    window.location.href = '/Admin/Products?q=' + encodeURIComponent(q);
+                }
+            }
+            btnSearch?.addEventListener('click', function (e) { e.preventDefault(); performSearch(); });
+            input?.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); performSearch(); } });
+        })();
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

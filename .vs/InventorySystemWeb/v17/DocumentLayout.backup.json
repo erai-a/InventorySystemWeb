@@ -1,0 +1,919 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member1.svg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member1.svg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\shera\\AppData\\Local\\Temp\\.vsdbgsrc\\e649dd0a646e773ad6ece73127e54784e73b9e1c2d64e15d25e2c07963bc1c78\\FreeThreadedStrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\inventoryadjustmenthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\inventoryadjustmenthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\editproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\editproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\shera\\AppData\\Local\\SourceServer\\9730dced280491602ffba59133dfb586bb39c88a299c732e22836f90cfb2ec68\\src\\libraries\\System.Private.CoreLib\\src\\System\\Runtime\\InteropServices\\Marshal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\shared\\_adminlayout.cshtml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\shared\\_adminlayout.cshtml||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\products.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\products.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\css\\admin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\css\\admin.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\addcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\addcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\account\\verifyotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\account\\verifyotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\salesbydate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\salesbydate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\sql\\create_tables_access.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\sql\\create_tables_access.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\edituser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\edituser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\shera\\AppData\\Local\\Temp\\.vsdbgsrc\\3c8ed5bcbe7bd32ab4cfd4e0c1757768fd7e11f38042e84081c203de87eb65bb\\Marshal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\data\\auditservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\data\\auditservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\addtransaction.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\addtransaction.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\models\\transactioncreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\models\\transactioncreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\models\\transactionline.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\models\\transactionline.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\models\\productviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\models\\productviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\addproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\addproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb.csproj||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:InventorySystemWeb.csproj||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\editsupplier.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\editsupplier.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\addsupplier.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\addsupplier.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\suppliers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\suppliers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\editcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\editcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\categories.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\categories.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\adduser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\adduser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\models\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\models\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\filters\\adminonlyattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\filters\\adminonlyattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\data\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\data\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\lowstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\lowstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\scripts\\get_products_schema.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\scripts\\get_products_schema.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\scripts\\test_insert_literal.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\scripts\\test_insert_literal.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\scripts\\test_insert_explicit_dbtimestamp.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\scripts\\test_insert_explicit_dbtimestamp.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\models\\auditlogviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\models\\auditlogviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\views\\admin\\productstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\views\\admin\\productstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member2.jpg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member2.jpg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member3.jpg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member3.jpg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member4.jpg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member4.jpg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member5.jpg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member5.jpg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\default-avatar.svg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\default-avatar.svg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\logo.svg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\logo.svg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member2.svg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member2.svg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member3.svg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member3.svg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member4.svg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member4.svg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|c:\\users\\shera\\downloads\\inventorysystemweb\\inventorysystemweb\\wwwroot\\images\\team\\member5.svg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{35CD287A-1D9B-4145-A67F-A73F17822354}|InventorySystemWeb\\InventorySystemWeb.csproj|solutionrelative:inventorysystemweb\\wwwroot\\images\\team\\member5.svg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 241,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "member5.svg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member5.svg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member5.svg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member5.svg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member5.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAGAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2025-12-12T09:30:03.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "member4.svg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member4.svg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member4.svg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member4.svg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member4.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAGAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2025-12-12T09:29:54.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "member3.svg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member3.svg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member3.svg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member3.svg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member3.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAGAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2025-12-12T09:29:40.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "member2.svg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member2.svg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member2.svg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member2.svg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member2.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAGAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2025-12-12T09:29:33.94Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "member1.svg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member1.svg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member1.svg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member1.svg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member1.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2025-12-12T09:29:29.01Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EditProduct.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\EditProduct.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\EditProduct.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\EditProduct.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\EditProduct.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T10:31:24.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAEgBAAAAAAAAAAAtwGMBAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T23:38:06.956Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "logo.svg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\logo.svg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\logo.svg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\logo.svg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\logo.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAGAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2025-12-11T07:24:16.708Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FreeThreadedStrategy.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\AppData\\Local\\Temp\\.vsdbgsrc\\e649dd0a646e773ad6ece73127e54784e73b9e1c2d64e15d25e2c07963bc1c78\\FreeThreadedStrategy.cs",
+              "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\e649dd0a646e773ad6ece73127e54784e73b9e1c2d64e15d25e2c07963bc1c78\\FreeThreadedStrategy.cs",
+              "ToolTip": "C:\\Users\\shera\\AppData\\Local\\Temp\\.vsdbgsrc\\e649dd0a646e773ad6ece73127e54784e73b9e1c2d64e15d25e2c07963bc1c78\\FreeThreadedStrategy.cs",
+              "RelativeToolTip": "..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\e649dd0a646e773ad6ece73127e54784e73b9e1c2d64e15d25e2c07963bc1c78\\FreeThreadedStrategy.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAtwB0AAAACAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T21:00:28.393Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InventoryAdjustmentHistory.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\InventoryAdjustmentHistory.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\InventoryAdjustmentHistory.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\InventoryAdjustmentHistory.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\InventoryAdjustmentHistory.cshtml",
+              "ViewState": "AgIAACMAAAAAAAAAAAAtwDkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T16:34:36.732Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAKoGAAAAAAAAAABRwK0GAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T08:38:53.215Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "default-avatar.svg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\default-avatar.svg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\default-avatar.svg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\default-avatar.svg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\default-avatar.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAGAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQESURBVDhPrZRdbJNVHMZ/b/u26xfUbqPYbd2wIKxsbGDYpk6joISJCuIHRkyMVxpDNBpjQjDRZFfeaFiI3ojGS00MshgvIEQkYyTAnJMs4yPb2Nqt27p17d5\u002B0L7v23O8WDc28JIneXK\u002B/ufJ\u002BZ/znD88SEgplXvnurq6jjc2Nn5UWkdKuRQLgBCCfD5PNpvtPnr06JFoNBpbrXAPurq6hoQQolgs/i9N0xQDAwOir69PnDhx4tdwOLxl5X7rygFAR0fHkba2tkohwdRTiNw1lMwP6DM/Y0z9AcDwhMHOljacTmfIbrfXTE5OXkskEon7BO2tbyr1za1HbuTKKm9N9rLW/A7nzPeYsbOgbEHIIGb8EtFZqNvcis/nU10u16by8vLg9evXL6bT6fSioKLgfmy/r/bF975cE6h9viVss\u002B9efxzv9BkGRrfzm/YxI2WH2da8DzE7RMZwc7F/jP7\u002BfjRNs/p8vvCFCxd\u002BSaVSMRXA0bjXW3fgw8\u002Be21nz/mvbRlw7xeckbubozR7jVugVorqTSyPTZI0xXvc3UN\u002B8kRr86LqOx\u002BNhcHBwOUsLgL/jg/a28Lq3DzVcXtuS\u002B1RZGMgzqXSSW3cQWxbchknthiquzhbpST6CsqaWysoKAoEAXq8Xq9W67AILQF3Ac/Dl\u002BqGKJuMbZa7PwNX0E9seP8ihHQHeaqokMzWLz16G4nbSl7Axl7eUziNhhbUAVICt61JPP\u002BH90ZkZdfCt8QUTf9kwzH8RUiIR5IsqFaoFm93G6GyBZFqnaq0DKQHlrkcB1KqAan\u002B36UyNLTKinLd8Jd0te5SQtLAYTUlUYtzR0XWDgmliSllalsh7PoBl4kbtgc3i97IrmcNyqGJv8cqlm1KOjiNGxigO36Y4fBsxfBslOk51YZ5ngx78HntJbPUvAlClFntjZry6cL64CyMrVbfTZmkPVSo7qt14HSpa3uDyWJJIMgdSEvS58DjUpQQW73EF1PxEvj2ZLfuzd1rdWqum6taHqpWzUznO3ppB6gaqXaXoqSBZdDEfn\u002BcFi4LNcrcELKW8BIu5oDj3HSscjk3PfX1zaDQxPpWWunsN1G5A2fQoheo64lIhHk8Qcpi81Lgeu3Xple\u002BH9dg7\u002BJ95OBm62nujpy5gMzIpo17LCPdEfIHEXIo7iXls6QUaHlL5ZNdGyt12UJRlyyiKQiQS4fTp0yc1TYtZN1RxOTbN7rB95pnqeM9goKbZtefJp\u002Br9tiJbvCqtVW72N/h5dXsVDpu6eIySXQAUi4VIJEp3d/dJTdPuL2WdnZ09QghhGEaJujD0RerLLCy3hmGIc\u002BfOiWAw2MKSsVdCSvn3qVOn2kt9pJQIIVYV2pUE0DTtH2B\u002BtdIDwn\u002B7nChdLXVvTAAAAABJRU5ErkJggg==",
+              "WhenOpened": "2025-12-11T07:21:12.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "member4.jpg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member4.jpg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member4.jpg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member4.jpg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member4.jpg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2025-12-11T06:49:57.807Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "member5.jpg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member5.jpg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member5.jpg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member5.jpg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member5.jpg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2025-12-11T06:50:06.865Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Users.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Users.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\Users.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Users.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\Users.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T09:50:26.716Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "member2.jpg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member2.jpg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member2.jpg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member2.jpg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member2.jpg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2025-12-11T06:49:28.722Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "member3.jpg",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member3.jpg",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\images\\team\\member3.jpg",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\images\\team\\member3.jpg",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\images\\team\\member3.jpg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2025-12-11T06:49:41.977Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\Dashboard.cshtml",
+              "ViewState": "AgIAAPwAAAAAAAAAAAAAAAkBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T08:39:08.886Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Marshal.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\AppData\\Local\\SourceServer\\9730dced280491602ffba59133dfb586bb39c88a299c732e22836f90cfb2ec68\\src\\libraries\\System.Private.CoreLib\\src\\System\\Runtime\\InteropServices\\Marshal.cs",
+              "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\SourceServer\\9730dced280491602ffba59133dfb586bb39c88a299c732e22836f90cfb2ec68\\src\\libraries\\System.Private.CoreLib\\src\\System\\Runtime\\InteropServices\\Marshal.cs",
+              "ToolTip": "C:\\Users\\shera\\AppData\\Local\\SourceServer\\9730dced280491602ffba59133dfb586bb39c88a299c732e22836f90cfb2ec68\\src\\libraries\\System.Private.CoreLib\\src\\System\\Runtime\\InteropServices\\Marshal.cs [Read Only]",
+              "RelativeToolTip": "..\\..\\AppData\\Local\\SourceServer\\9730dced280491602ffba59133dfb586bb39c88a299c732e22836f90cfb2ec68\\src\\libraries\\System.Private.CoreLib\\src\\System\\Runtime\\InteropServices\\Marshal.cs [Read Only]",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAWwJoAAAAMAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T22:40:23.828Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAIUBAAAAAAAAAEBVwIkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T08:36:53.706Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAGIBAAAAAAAAAIBJwGQBAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-10T11:24:13.114Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Products.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Products.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\Products.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Products.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\Products.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAxwD8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T10:30:45.781Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAYwDcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T08:38:14.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\appsettings.json",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\appsettings.json",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\appsettings.json",
+              "RelativeToolTip": "InventorySystemWeb\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-08T08:46:36.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Program.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Program.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Program.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAwBgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T09:01:13.701Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "admin.css",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\css\\admin.css",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\wwwroot\\css\\admin.css",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\wwwroot\\css\\admin.css",
+              "RelativeToolTip": "InventorySystemWeb\\wwwroot\\css\\admin.css",
+              "ViewState": "AgIAAFUEAAAAAAAAAIBJwIgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-08T23:42:55.37Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AddCategory.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddCategory.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\AddCategory.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddCategory.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\AddCategory.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T10:59:03.133Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "VerifyOtp.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Account\\VerifyOtp.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Account\\VerifyOtp.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Account\\VerifyOtp.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Account\\VerifyOtp.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAABRwCIAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-09T22:14:05.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "SalesByDate.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\SalesByDate.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\SalesByDate.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\SalesByDate.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\SalesByDate.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAxwN8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T16:34:27.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "create_tables_access.sql",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\sql\\create_tables_access.sql",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\sql\\create_tables_access.sql",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\sql\\create_tables_access.sql",
+              "RelativeToolTip": "InventorySystemWeb\\sql\\create_tables_access.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-12-08T22:23:59.337Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "EditUser.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\EditUser.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\EditUser.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\EditUser.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\EditUser.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T09:36:10.362Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Marshal.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\AppData\\Local\\Temp\\.vsdbgsrc\\3c8ed5bcbe7bd32ab4cfd4e0c1757768fd7e11f38042e84081c203de87eb65bb\\Marshal.cs",
+              "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\3c8ed5bcbe7bd32ab4cfd4e0c1757768fd7e11f38042e84081c203de87eb65bb\\Marshal.cs",
+              "ToolTip": "C:\\Users\\shera\\AppData\\Local\\Temp\\.vsdbgsrc\\3c8ed5bcbe7bd32ab4cfd4e0c1757768fd7e11f38042e84081c203de87eb65bb\\Marshal.cs",
+              "RelativeToolTip": "..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\3c8ed5bcbe7bd32ab4cfd4e0c1757768fd7e11f38042e84081c203de87eb65bb\\Marshal.cs",
+              "ViewState": "AgIAAB4DAAAAAAAAAAArwCsDAAACAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T23:46:44.367Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AuditService.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Data\\AuditService.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Data\\AuditService.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Data\\AuditService.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Data\\AuditService.cs",
+              "ViewState": "AgIAAD8BAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T16:20:31.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "ProductStock.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\ProductStock.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\ProductStock.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\ProductStock.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\ProductStock.cshtml",
+              "ViewState": "AgIAAJoAAAAAAAAAAIBJwJwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T16:33:53.611Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T22:07:04.483Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "AuditLogViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\AuditLogViewModel.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Models\\AuditLogViewModel.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\AuditLogViewModel.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Models\\AuditLogViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T16:20:05.074Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "TransactionCreateViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\TransactionCreateViewModel.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Models\\TransactionCreateViewModel.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\TransactionCreateViewModel.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Models\\TransactionCreateViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T16:11:21.927Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "AddTransaction.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddTransaction.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\AddTransaction.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddTransaction.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\AddTransaction.cshtml",
+              "ViewState": "AgIAAMMAAAAAAAAAAIBJwMUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T16:11:57.441Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "TransactionLine.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\TransactionLine.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Models\\TransactionLine.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\TransactionLine.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Models\\TransactionLine.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T16:10:49.371Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "test_insert_literal.ps1",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\scripts\\test_insert_literal.ps1",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\scripts\\test_insert_literal.ps1",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\scripts\\test_insert_literal.ps1",
+              "RelativeToolTip": "InventorySystemWeb\\scripts\\test_insert_literal.ps1",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-12-08T11:50:25.296Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "AddProduct.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddProduct.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\AddProduct.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddProduct.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\AddProduct.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAABRwDkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T10:31:04.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ProductViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\ProductViewModel.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Models\\ProductViewModel.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\ProductViewModel.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Models\\ProductViewModel.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAA8wCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T10:28:16.696Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "get_products_schema.ps1",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\scripts\\get_products_schema.ps1",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\scripts\\get_products_schema.ps1",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\scripts\\get_products_schema.ps1",
+              "RelativeToolTip": "InventorySystemWeb\\scripts\\get_products_schema.ps1",
+              "ViewState": "AgIAABYAAAAAAAAAAABBwBcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-12-08T11:47:46.825Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "InventorySystemWeb.csproj",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb.csproj",
+              "RelativeDocumentMoniker": "InventorySystemWeb.csproj",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb.csproj",
+              "RelativeToolTip": "InventorySystemWeb.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-08T12:16:38.144Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "test_insert_explicit_dbtimestamp.ps1",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\scripts\\test_insert_explicit_dbtimestamp.ps1",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\scripts\\test_insert_explicit_dbtimestamp.ps1",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\scripts\\test_insert_explicit_dbtimestamp.ps1",
+              "RelativeToolTip": "InventorySystemWeb\\scripts\\test_insert_explicit_dbtimestamp.ps1",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-12-08T11:50:39.263Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Categories.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Categories.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\Categories.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Categories.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\Categories.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAABRwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T10:58:47.844Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "EditCategory.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\EditCategory.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\EditCategory.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\EditCategory.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\EditCategory.cshtml",
+              "ViewState": "AgIAAA4AAAAAAAAAAIBJwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T10:59:15.133Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Suppliers.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Suppliers.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\Suppliers.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\Suppliers.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\Suppliers.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAABRwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T11:03:48.436Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "EditSupplier.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\EditSupplier.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\EditSupplier.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\EditSupplier.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\EditSupplier.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAIBJwBoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T11:04:15.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "AddSupplier.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddSupplier.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\AddSupplier.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddSupplier.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\AddSupplier.cshtml",
+              "ViewState": "AgIAABkAAAAAAAAAAABRwBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T11:04:02.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "AddUser.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddUser.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\AddUser.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\AddUser.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\AddUser.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAIBJwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T09:28:04.841Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "AdminOnlyAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Filters\\AdminOnlyAttribute.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Filters\\AdminOnlyAttribute.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Filters\\AdminOnlyAttribute.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Filters\\AdminOnlyAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T08:38:39.206Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "UserViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\UserViewModel.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Models\\UserViewModel.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Models\\UserViewModel.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Models\\UserViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T09:58:49.479Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T09:00:02.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "LowStock.cshtml",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\LowStock.cshtml",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Views\\Admin\\LowStock.cshtml",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Views\\Admin\\LowStock.cshtml",
+              "RelativeToolTip": "InventorySystemWeb\\Views\\Admin\\LowStock.cshtml",
+              "ViewState": "AgIAABMAAAAAAAAAAIBJwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T08:40:11.891Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "DbHelper.cs",
+              "DocumentMoniker": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Data\\DbHelper.cs",
+              "RelativeDocumentMoniker": "InventorySystemWeb\\Data\\DbHelper.cs",
+              "ToolTip": "C:\\Users\\shera\\Downloads\\InventorySystemWeb\\InventorySystemWeb\\Data\\DbHelper.cs",
+              "RelativeToolTip": "InventorySystemWeb\\Data\\DbHelper.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAABRwEcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T08:40:52.599Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

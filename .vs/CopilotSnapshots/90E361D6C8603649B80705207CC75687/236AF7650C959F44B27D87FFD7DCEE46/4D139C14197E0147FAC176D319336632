@@ -1,0 +1,26 @@
+﻿<h2>Suppliers</h2>
+<a href="/Admin/AddSupplier">Add Supplier</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Contact</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Name</td>
+            <td>@s.Contact</td>
+            <td>@s.Phone</td>
+            <td>@s.Email</td>
+            <td>
+                <a href="/Admin/EditSupplier/@s.Id">Edit</a> |
+                <a href="/Admin/DeleteSupplier/@s.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

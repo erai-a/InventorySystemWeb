@@ -1,0 +1,104 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using System.Data.OleDb;
+using InventorySystemWeb.Data;
+
+namespace InventorySystemWeb.Controllers
+{
+    public class AccountController : Controller
+    {
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Login(string username, string password)
+        {
+            int? userId = null;
+            using (var con = DbHelper.GetConnection())
+            {
+                con.Open();
+                string sql = "SELECT role, user_id FROM Users WHERE username=? AND password=?";
+                var cmd = new OleDbCommand(sql, con);
+                cmd.Parameters.AddWithValue("?", username);
+                cmd.Parameters.AddWithValue("?", password);
+
+                using var dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    var role = dr["role"]?.ToString();
+                    if (!string.IsNullOrEmpty(role))
+                    {
+                        HttpContext.Session.SetString("username", username);
+                        HttpContext.Session.SetString("role", role);
+
+                        // resolve user id if available
+                        userId = dr["user_id"] != DBNull.Value ? Convert.ToInt32(dr["user_id"]) : (int?)null;
+
+                        // audit - write to Audit_Trail with explicit user_id when possible
+                        AuditService.Log(userId, username, "Login", "Users", null, "Successful login");
+
+                        return RedirectToAction("Dashboard", "Admin");
+                    }
+                }
+            }
+
+            // audit failed login (attempt to resolve user id if username exists)
+            if (!string.IsNullOrEmpty(username))
+            {
+                try
+                {
+                    using var con2 = DbHelper.GetConnection();
+                    con2.Open();
+                    using var cmd2 = new OleDbCommand("SELECT user_id FROM Users WHERE username = ?", con2);
+                    cmd2.Parameters.AddWithValue("?", username);
+                    var obj = cmd2.ExecuteScalar();
+                    if (obj != null && obj != DBNull.Value)
+                    {
+                        int resolved = Convert.ToInt32(obj);
+                        AuditService.Log(resolved, username, "LoginFailed", "Users", null, "Invalid credentials");
+                    }
+                    else
+                    {
+                        AuditService.Log((int?)null, username, "LoginFailed", "Users", null, "Invalid credentials");
+                    }
+                }
+                catch
+                {
+                    // fallback to username-only logging
+                    AuditService.Log(username, "LoginFailed", "Users", null, "Invalid credentials");
+                }
+            }
+
+            ViewBag.Error = "Invalid username or password";
+            return View();
+        }
+
+        public IActionResult Logout()
+        {
+            var username = HttpContext.Session.GetString("username");
+            if (!string.IsNullOrEmpty(username))
+            {
+                try
+                {
+                    using var con = DbHelper.GetConnection();
+                    con.Open();
+                    using var cmd = new OleDbCommand("SELECT user_id FROM Users WHERE username = ?", con);
+                    cmd.Parameters.AddWithValue("?", username);
+                    var obj = cmd.ExecuteScalar();
+                    if (obj != null && obj != DBNull.Value)
+                        AuditService.Log(Convert.ToInt32(obj), username, "Logout", "Users", null, "User logged out");
+                    else
+                        AuditService.Log((int?)null, username, "Logout", "Users", null, "User logged out");
+                }
+                catch
+                {
+                    AuditService.Log(username, "Logout", "Users", null, "User logged out");
+                }
+            }
+
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
+        }
+    }
+}

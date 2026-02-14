@@ -1,0 +1,31 @@
+﻿@model IEnumerable<InventorySystemWeb.Models.ProductViewModel>
+
+<h2>Products</h2>
+<a href="@Url.Action("AddProduct", "Admin")">Add New Product</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Supplier</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Reorder Level</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>@p.CategoryName</td>
+            <td>@p.SupplierName</td>
+            <td>@p.Price</td>
+            <td>@p.Stock</td>
+            <td>@p.ReorderLevel</td>
+            <td>
+                <a href="@Url.Action("EditProduct", "Admin", new { id = p.Id })">Edit</a> |
+                <a href="@Url.Action("DeleteProduct", "Admin", new { id = p.Id })" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

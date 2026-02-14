@@ -1,0 +1,253 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    var role = ViewContext.HttpContext?.Session?.GetString("role");
+    var username = ViewContext.HttpContext?.Session?.GetString("username");
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    bool isLoginPage = string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase)
+                       && string.Equals(currentAction, "Login", StringComparison.OrdinalIgnoreCase);
+    Func<string, string> activeIf = (ctrl) => string.Equals(ctrl, currentController, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - InventorySystemWeb</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        /* Small layout improvements */
+        :root { --sidebar-width: 220px; }
+        .app-sidebar { background: linear-gradient(180deg,#0d6efd 0%,#1976ff 100%); min-height: 100vh; width: var(--sidebar-width); padding: 1rem 0.75rem; position: fixed; left: 0; top: 0; overflow-y: auto; }
+        .app-sidebar .navbar-brand-logo { color: #fff; padding-left: 0.5rem; }
+        .app-sidebar .nav-link { color: rgba(255,255,255,0.95); padding: .5rem .75rem; }
+        .app-sidebar .nav-link.active { background: rgba(255,255,255,0.08); border-radius: 6px; }
+        .app-sidebar .btn { margin: .75rem .5rem; }
+
+        /* Topbar default (we'll use Bootstrap classes for color) */
+        .app-topbar { height: 64px; }
+
+        /* Content wrapper to avoid sidebar overlap */
+        .content-wrapper { margin-left: var(--sidebar-width); min-height: 100vh; }
+        .app-content { padding: 24px 20px; }
+        .user-pill { min-width: 120px; text-align: center; }
+
+        footer.site-footer { background: #0f1724; color: #d1d5db; }
+        footer.site-footer a { color: #fff; opacity: .9; }
+
+        @@media (max-width: 767.98px) {
+            :root { --sidebar-width: 0px; }
+            .app-sidebar { position: fixed; transform: translateX(-100%); width: 240px; }
+            .app-sidebar.show { transform: translateX(0); }
+            .content-wrapper { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    @if (isLoginPage)
+    {
+        <div class="container">
+            <main role="main" class="pt-5">
+                @RenderBody()
+            </main>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(role) && role == "Admin")
+    {
+        <nav class="app-sidebar d-none d-md-block">
+            <a class="navbar-brand-logo d-block mb-3 ps-2" asp-controller="Admin" asp-action="Dashboard">Inventory<span class="text-white-50">System</span></a>
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a class="nav-link @activeIf("Admin")" asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @activeIf("Users")" asp-controller="Admin" asp-action="Users">Users</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @activeIf("Products")" asp-controller="Admin" asp-action="Products">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @activeIf("Categories")" asp-controller="Admin" asp-action="Categories">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @activeIf("Suppliers")" asp-controller="Admin" asp-action="Suppliers">Suppliers</a>
+                </li>
+                <li class="nav-item mt-3">
+                    <a class="btn btn-light btn-sm w-100" asp-controller="Admin" asp-action="AddTransaction">New Transaction</a>
+                </li>
+            </ul>
+            <div class="mt-auto pt-3 text-white-50 small ps-3">&copy; @DateTime.Now.Year</div>
+        </nav>
+
+        <div class="content-wrapper">
+            <!-- Reverted navbar: simple Bootstrap primary navbar -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-primary app-topbar">
+                <div class="container-fluid">
+                    <a class="navbar-brand" asp-controller="Admin" asp-action="Dashboard">Inventory</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenuAdmin" aria-controls="navMenuAdmin" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navMenuAdmin">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link @activeIf("Admin")" asp-controller="Admin" asp-action="Dashboard">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link @activeIf("Products")" asp-controller="Admin" asp-action="Products">Products</a></li>
+                            <li class="nav-item"><a class="nav-link @activeIf("Users")" asp-controller="Admin" asp-action="Users">Users</a></li>
+                        </ul>
+                        <form class="d-flex me-3 d-none d-md-block" role="search">
+                            <input class="form-control form-control-sm me-2" placeholder="Search..." aria-label="Search" />
+                            <button class="btn btn-sm btn-light" type="button">Search</button>
+                        </form>
+                        <span class="navbar-text text-white me-2 d-none d-md-inline">@username</span>
+                        <div class="dropdown">
+                            <a class="btn btn-sm btn-light" href="#" data-bs-toggle="dropdown">@username</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="app-content">
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+
+        <div class="d-md-none">
+            <nav class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="nav nav-pills flex-column">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Dashboard">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Users">Users</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Products">Products</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Categories">Categories</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Suppliers">Suppliers</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(role) && role == "Staff")
+    {
+        <nav class="app-sidebar d-none d-md-block">
+            <partial name="_StaffSidebar" />
+        </nav>
+
+        <div class="content-wrapper">
+            <!-- Reverted navbar: simple Bootstrap primary navbar for staff -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-primary app-topbar">
+                <div class="container-fluid">
+                    <a class="navbar-brand" asp-controller="Staff" asp-action="Dashboard">Inventory</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenuStaff" aria-controls="navMenuStaff" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navMenuStaff">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link @activeIf("Staff")" asp-controller="Staff" asp-action="Dashboard">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link @activeIf("Products")" asp-controller="Staff" asp-action="Products">Products</a></li>
+                            <li class="nav-item"><a class="nav-link @activeIf("Sales")" asp-controller="Staff" asp-action="Sales">Sales</a></li>
+                        </ul>
+                        <form class="d-flex me-3 d-none d-md-block" role="search">
+                            <input class="form-control form-control-sm me-2" placeholder="Search..." aria-label="Search" />
+                            <button class="btn btn-sm btn-light" type="button">Search</button>
+                        </form>
+                        <span class="navbar-text text-white me-2 d-none d-md-inline">@username</span>
+                        <div class="dropdown">
+                            <a class="btn btn-sm btn-light" href="#" data-bs-toggle="dropdown">@username</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="p-4">
+                @RenderBody()
+            </main>
+        </div>
+    }
+    else
+    {
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">InventorySystemWeb</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item">
+                                <a class="nav-link text-light @activeIf("Home")" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-light @activeIf("Home")" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav ms-auto">
+                            @if (!string.IsNullOrEmpty(username))
+                            {
+                                <li class="nav-item d-flex align-items-center me-2"><span class="small text-light">@username</span></li>
+                                <li class="nav-item"><a class="nav-link text-light" asp-controller="Account" asp-action="Logout">Logout</a></li>
+                            }
+                            else
+                            {
+                                <li class="nav-item"><a class="nav-link text-light" asp-controller="Account" asp-action="Login">Login</a></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="container mt-4">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    }
+
+    <footer class="site-footer mt-4 py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="small">&copy; @DateTime.Now.Year - InventorySystemWeb</div>
+            <div>
+                <a class="me-3" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                @if (!string.IsNullOrEmpty(username))
+                {
+                    <span class="small text-muted">Signed in as @username</span>
+                }
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function(){
+            var toggle = document.getElementById('toggleSidebar');
+            var mobile = document.getElementById('mobileSidebar');
+            var sidebar = document.querySelector('.app-sidebar');
+            toggle?.addEventListener('click', function(){
+                if(window.innerWidth < 768) {
+                    var off = new bootstrap.Offcanvas(mobile);
+                    off.show();
+                } else {
+                    // toggle fixed sidebar on small desktops
+                    sidebar?.classList.toggle('show');
+                }
+            });
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

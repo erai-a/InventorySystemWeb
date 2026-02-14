@@ -1,0 +1,28 @@
+﻿@model IEnumerable<InventorySystemWeb.Models.AuditLogViewModel>
+
+<h2>Inventory Adjustment History</h2>
+
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>User</th>
+        <th>Action</th>
+        <th>Entity</th>
+        <th>Entity Id</th>
+        <th>Details</th>
+        <th>Date</th>
+    </tr>
+
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Id</td>
+            <td>@a.Username</td>
+            <td>@a.Action</td>
+            <td>@a.Entity</td>
+            <td>@a.EntityId</td>
+            <td>@a.Details</td>
+            <td>@String.Format("{0:yyyy-MM-dd HH:mm}", a.CreatedAt)</td>
+        </tr>
+    }
+</table>

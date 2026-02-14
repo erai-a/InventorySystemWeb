@@ -1,0 +1,18 @@
+﻿<h2>Add Supplier</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+<form method="post">
+    Name:<br />
+    <input name="name" required /><br />
+    Contact Person:<br />
+    <input name="contact" /><br />
+    Phone:<br />
+    <input name="phone" /><br />
+    Email:<br />
+    <input name="email" /><br /><br />
+    <button type="submit">Save</button>
+</form>

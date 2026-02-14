@@ -1,0 +1,198 @@
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+@model InventorySystemWeb.Models.TransactionCreateViewModel
+@using System.Text.Json
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<h2>Create Sale</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form method="post" class="mb-3" id="txnForm">
+    @Html.AntiForgeryToken()
+
+    <div id="lines" class="mb-2"></div>
+
+    <div class="mb-2">
+        <button type="button" id="addRow" class="btn btn-secondary">Add Item</button>
+    </div>
+
+    <!-- sticky checkout bar (inside form so submit works) -->
+    <div id="checkoutBar" class="d-flex align-items-center justify-content-between">
+        <div>
+            <strong>Subtotal:</strong> <span id="subtotal">0.00</span>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-primary">Complete Sale</button>
+        </div>
+    </div>
+</form>
+
+@{
+    // serialize product list and initial lines for client-side use
+    var productsJson = JsonSerializer.Serialize((Model.Products ?? new List<SelectListItem>()).Select(p => new { Id = p.Value, Text = p.Text }).ToArray());
+    var linesJson = JsonSerializer.Serialize((Model.Lines ?? new List<InventorySystemWeb.Models.TransactionLine>()).Select(l => new { ProductId = l.ProductId, Quantity = l.Quantity }).ToArray());
+}
+
+@section Scripts {
+<script>
+    const productsData = @Html.Raw(productsJson);
+    const initialLines = @Html.Raw(linesJson);
+
+    // simple map from product id => {name, price}
+    const productsMap = {};
+    (productsData || []).forEach(p => {
+        // p.Text is expected like "Product Name (price)" from server helper; try to parse price in parentheses
+        const m = (p.Text || '').match(/^(.*)\s*\(([^)]+)\)\s*$/);
+        let name = p.Text || '';
+        let price = 0;
+        if (m) { name = m[1].trim(); price = parseFloat(m[2]) || 0; }
+        productsMap[p.Id] = { id: p.Id, name, price };
+    });
+
+    const linesContainer = document.getElementById('lines');
+    const addRowBtn = document.getElementById('addRow');
+    let idx = 0;
+
+    function reindexLines() {
+        Array.from(linesContainer.querySelectorAll('.txn-line')).forEach((el, i) => {
+            const pid = el.querySelector('.product-id');
+            const qty = el.querySelector('.qty-field');
+            if (pid) pid.name = `Lines[${i}].ProductId`;
+            if (qty) qty.name = `Lines[${i}].Quantity`;
+        });
+        idx = linesContainer.querySelectorAll('.txn-line').length;
+    }
+
+    function createLineElement(productId, quantity, name, price, stock) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'txn-line d-flex align-items-center gap-2 mb-2';
+
+        // hidden product id
+        const hid = document.createElement('input'); hid.type = 'hidden'; hid.className = 'product-id'; hid.value = productId || '';
+        hid.name = `Lines[${idx}].ProductId`;
+
+        // product search input (not submitted)
+        const input = document.createElement('input'); input.type = 'text'; input.className = 'form-control product-search'; input.placeholder = 'Type product name or ID'; input.style.minWidth = '220px';
+        if (name) input.value = name;
+
+        // suggestions container
+        const sugg = document.createElement('div'); sugg.className = 'suggestions';
+
+        // price display
+        const priceSpan = document.createElement('div'); priceSpan.className = 'price text-nowrap'; priceSpan.style.minWidth = '90px'; priceSpan.textContent = price ? parseFloat(price).toFixed(2) : '0.00';
+
+        // qty controls
+        const minus = document.createElement('button'); minus.type = 'button'; minus.className = 'btn btn-sm btn-outline-secondary btn-minus'; minus.textContent = '-';
+        const qtyInput = document.createElement('input'); qtyInput.type = 'number'; qtyInput.min = '1'; qtyInput.value = quantity || 1; qtyInput.className = 'form-control qty-field text-center'; qtyInput.style.width = '80px'; qtyInput.name = `Lines[${idx}].Quantity`;
+        const plus = document.createElement('button'); plus.type = 'button'; plus.className = 'btn btn-sm btn-outline-secondary btn-plus'; plus.textContent = '+';
+
+        const avail = document.createElement('div'); avail.className = 'avail small text-muted'; avail.style.minWidth = '120px'; if (typeof stock === 'number') avail.textContent = `Available: ${stock}`;
+
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn btn-sm btn-danger remove-line ms-2'; remove.textContent = 'Remove';
+
+        // assemble
+        wrapper.appendChild(hid);
+        wrapper.appendChild(input);
+        wrapper.appendChild(sugg);
+        wrapper.appendChild(priceSpan);
+        wrapper.appendChild(minus);
+        wrapper.appendChild(qtyInput);
+        wrapper.appendChild(plus);
+        wrapper.appendChild(avail);
+        wrapper.appendChild(remove);
+
+        // events
+        minus.addEventListener('click', () => { qtyInput.value = Math.max(1, parseInt(qtyInput.value||'1') - 1); recalc(); });
+        plus.addEventListener('click', () => { qtyInput.value = Math.max(1, parseInt(qtyInput.value||'1') + 1); recalc(); });
+        qtyInput.addEventListener('input', () => { if (qtyInput.value === '' || parseInt(qtyInput.value) < 1) qtyInput.value = 1; recalc(); });
+        remove.addEventListener('click', () => { wrapper.remove(); reindexLines(); recalc(); });
+
+        // autocomplete
+        let debounceTimer = null;
+        input.addEventListener('input', (e) => {
+            const term = (e.target.value || '').trim();
+            // clear selected id if editing
+            hid.value = '';
+            if (debounceTimer) clearTimeout(debounceTimer);
+            if (term.length === 0) { sugg.innerHTML = ''; return; }
+            debounceTimer = setTimeout(async () => {
+                try {
+                    const res = await fetch('/Admin/SearchProducts?q=' + encodeURIComponent(term));
+                    const j = await res.json();
+                    sugg.innerHTML = '';
+                    if (!j.ok) { const d = document.createElement('div'); d.className = 'text-muted small'; d.textContent = j.message || 'No results'; sugg.appendChild(d); return; }
+                    (j.items || []).forEach(it => {
+                        const item = document.createElement('div'); item.className = 'suggest-item p-1'; item.style.cursor = 'pointer'; item.textContent = `${it.name} (${parseFloat(it.price).toFixed(2)})`;
+                        item.addEventListener('click', () => {
+                            hid.value = it.id;
+                            input.value = it.name;
+                            priceSpan.textContent = parseFloat(it.price).toFixed(2);
+                            avail.textContent = `Available: ${it.stock}`;
+                            sugg.innerHTML = '';
+                            recalc();
+                        });
+                        sugg.appendChild(item);
+                    });
+                } catch (er) { sugg.innerHTML = '<div class="text-muted small">Error</div>'; }
+            }, 250);
+        });
+
+        // if productId provided, try to populate price/availability from productsMap or server
+        if (productId) {
+            hid.value = productId;
+            if (productsMap[productId]) {
+                priceSpan.textContent = parseFloat(productsMap[productId].price || 0).toFixed(2);
+                input.value = productsMap[productId].name;
+            } else {
+                // fetch minimal info
+                fetch('/Admin/GetProductStock?id=' + encodeURIComponent(productId)).then(r => r.json()).then(j => { if (j.ok) avail.textContent = `Available: ${j.stock}`; });
+            }
+        }
+
+        return wrapper;
+    }
+
+    function addLine(productId, quantity, name, price, stock) {
+        const el = createLineElement(productId, quantity, name, price, stock);
+        linesContainer.appendChild(el);
+        reindexLines();
+        recalc();
+    }
+
+    addRowBtn.addEventListener('click', () => addLine());
+
+    // pre-populate from server model
+    (initialLines || []).forEach(it => {
+        const pid = it.ProductId || '';
+        const qty = it.Quantity || 1;
+        let name = '';
+        let price = 0;
+        if (pid && productsMap[pid]) { name = productsMap[pid].name; price = productsMap[pid].price; }
+        addLine(pid, qty, name, price);
+    });
+
+    // ensure at least one line
+    if (linesContainer.children.length === 0) addLine();
+
+    function recalc() {
+        let subtotal = 0;
+        document.querySelectorAll('.txn-line').forEach(div => {
+            const pid = div.querySelector('.product-id').value;
+            const qty = parseInt(div.querySelector('.qty-field').value) || 0;
+            let price = 0;
+            // try visible price span first
+            const ptext = div.querySelector('.price')?.textContent || '0';
+            price = parseFloat(ptext) || 0;
+            subtotal += price * qty;
+        });
+        document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+    }
+
+    // final reindex before submit to ensure contiguous indices
+    document.getElementById('txnForm').addEventListener('submit', function(){ reindexLines(); });
+
+</script>
+}
